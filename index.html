@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MMT0048 Topluluk Sunucusu | Dijital Topluluklar ve Aidiyet — Görkem Çınar & Yağmur Demir</title>
+  <title>Discord | MMT0048 Yeni Medya — Dijital Topluluklar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --server-rail: #111214;
-      --sidebar-bg: #1a1b1e;
-      --chat-bg: #222428;
-      --card-bg: #2b2d31;
-      --card-hover: #313338;
-      --border: #35373c;
-      --text-primary: #f2f3f5;
-      --text-secondary: #b5bac1;
-      --text-muted: #80848e;
-      --blurple: #5865f2;
-      --blurple-soft: rgba(88, 101, 242, 0.16);
-      --pink: #ec4899;
+      --bg-tertiary: #1e1f22;
+      --bg-secondary: #2b2d31;
+      --bg-secondary-alt: #232428;
+      --bg-primary: #313338;
+      --bg-modifier-hover: rgba(78, 80, 88, 0.3);
+      --bg-modifier-selected: rgba(78, 80, 88, 0.6);
+      --channel-textarea: #383a40;
+      --text-normal: #dbdee1;
+      --text-muted: #949ba4;
+      --header-primary: #f2f3f5;
+      --header-secondary: #b5bac1;
+      --brand: #5865f2;
+      --brand-hover: #4752c4;
       --green: #23a55a;
       --yellow: #f0b232;
       --red: #f23f43;
-      --reddit: #ff4500;
-      --tiktok: #00f2ea;
+      --pink: #ec4899;
+      --border-subtle: #3f4147;
     }
 
     * {
@@ -35,343 +36,445 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--chat-bg);
-      color: var(--text-primary);
+      font-family: 'Inter', 'gg sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-normal);
       height: 100vh;
       overflow: hidden;
       display: flex;
-      line-height: 1.65;
+      font-size: 15px;
+      line-height: 1.5;
     }
 
-    /* Leftmost Server Rail */
-    .server-rail {
-      width: 68px;
-      background-color: var(--server-rail);
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #1a1b1e; border-radius: 4px; }
+
+    /* 1. Leftmost Server Guilds Bar */
+    .guilds-bar {
+      width: 72px;
+      background-color: var(--bg-tertiary);
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 12px 0;
-      gap: 10px;
-      border-right: 1px solid #1e1f22;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .rail-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: var(--blurple);
-      color: #fff;
+    .guild-wrapper {
+      position: relative;
+      width: 100%;
       display: flex;
-      align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: -0.02em;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(88, 101, 242, 0.35);
+      align-items: center;
     }
 
-    .rail-divider {
-      width: 30px;
-      height: 2px;
-      background: #2b2d31;
-      border-radius: 2px;
+    .guild-pill {
+      position: absolute;
+      left: 0;
+      width: 4px;
+      height: 0;
+      background: #fff;
+      border-radius: 0 4px 4px 0;
+      transition: height 0.2s;
     }
 
-    .rail-pill {
-      width: 44px;
-      height: 44px;
+    .guild-wrapper.active .guild-pill { height: 40px; }
+    .guild-wrapper:hover .guild-pill { height: 20px; }
+
+    .guild-icon {
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: var(--card-bg);
-      color: var(--text-secondary);
+      background-color: var(--bg-primary);
+      color: var(--text-normal);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.78rem;
       font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: all 0.2s;
-      border: 1px solid transparent;
+      transition: border-radius 0.2s, background-color 0.2s, color 0.2s;
+      user-select: none;
     }
 
-    .rail-pill:hover, .rail-pill.active {
-      border-radius: 14px;
-      background: var(--card-hover);
+    .guild-wrapper.active .guild-icon,
+    .guild-icon:hover {
+      border-radius: 16px;
+      background-color: var(--brand);
       color: #fff;
-      border-color: var(--blurple);
     }
 
-    /* Channel Sidebar */
-    .channel-sidebar {
-      width: 265px;
-      background-color: var(--sidebar-bg);
+    .guild-icon.dc-home {
+      background-color: var(--brand);
+      border-radius: 16px;
+      color: #fff;
+    }
+
+    .guild-sep {
+      width: 32px;
+      height: 2px;
+      background-color: #35363c;
+      border-radius: 1px;
+      margin: 2px 0;
+    }
+
+    /* 2. Channels Sidebar */
+    .channels-sidebar {
+      width: 248px;
+      background-color: var(--bg-secondary);
       display: flex;
       flex-direction: column;
-      border-right: 1px solid #1e1f22;
       flex-shrink: 0;
     }
 
-    .server-header {
-      padding: 14px 16px;
-      border-bottom: 1px solid #1e1f22;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .server-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: #fff;
+    .guild-header {
+      height: 48px;
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      border-bottom: 1px solid #1f2023;
+      font-weight: 700;
+      color: var(--header-primary);
+      font-size: 0.95rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      cursor: pointer;
     }
 
-    .server-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: #949ba4;
+    .guild-header:hover {
+      background-color: rgba(255,255,255,0.03);
     }
 
-    .channel-list {
+    .channels-scroll {
       flex: 1;
       overflow-y: auto;
       padding: 12px 8px;
     }
 
-    .cat-label {
-      font-size: 0.7rem;
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 14px 6px 4px;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       color: var(--text-muted);
-      padding: 10px 8px 4px;
+      user-select: none;
     }
 
-    .channel-btn {
+    .category-header:first-child { padding-top: 4px; }
+
+    .channel-item {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      margin-bottom: 2px;
+      gap: 6px;
+      padding: 6px 8px;
+      margin: 1px 0;
+      border-radius: 4px;
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 500;
-      border-radius: 6px;
       cursor: pointer;
       text-align: left;
-      transition: all 0.15s;
+      transition: background 0.1s, color 0.1s;
     }
 
-    .channel-btn:hover {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
+    .channel-item:hover {
+      background-color: var(--bg-modifier-hover);
+      color: var(--text-normal);
     }
 
-    .channel-btn.active {
-      background: rgba(255, 255, 255, 0.1);
+    .channel-item.active {
+      background-color: var(--bg-modifier-selected);
       color: #fff;
       font-weight: 600;
     }
 
-    .channel-hash {
-      color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1rem;
-    }
-
-    .channel-btn.active .channel-hash {
-      color: #a5b4fc;
-    }
-
-    .user-bar {
-      background: #141517;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-top: 1px solid #1e1f22;
-    }
-
-    .avatar-stack {
-      display: flex;
-      align-items: center;
+    .hash-icon {
+      color: #80848e;
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1;
       flex-shrink: 0;
     }
 
-    .avatar {
-      width: 32px;
-      height: 32px;
+    .channel-item.active .hash-icon { color: var(--text-normal); }
+
+    .channel-name-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Voice Channel Cosmetic Preview */
+    .voice-preview {
+      margin-top: 8px;
+      padding: 6px 8px;
+      border-radius: 4px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .voice-users {
+      padding-left: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .voice-user {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--header-secondary);
+      padding: 2px 4px;
+    }
+
+    .mini-ava {
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #5865f2, #818cf8);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 0.62rem;
       font-weight: 700;
-      font-size: 0.76rem;
       color: #fff;
-      position: relative;
-      border: 2px solid #141517;
     }
 
-    .avatar.second {
-      margin-left: -10px;
-      background: linear-gradient(135deg, #ec4899, #f472b6);
+    /* Bottom User Panel */
+    .user-panel {
+      height: 52px;
+      background-color: var(--bg-secondary-alt);
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
-    .status-dot {
-      width: 9px;
-      height: 9px;
+    .user-profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .user-profile-btn:hover { background-color: var(--bg-modifier-hover); }
+
+    .panel-ava {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: var(--green);
-      border: 2px solid #141517;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--green);
+      border: 2px solid var(--bg-secondary-alt);
       position: absolute;
-      bottom: -2px;
-      right: -2px;
+      bottom: -1px;
+      right: -1px;
     }
 
-    .user-info {
-      overflow: hidden;
-    }
-
-    .user-name {
+    .panel-text { min-width: 0; }
+    .panel-name {
       font-size: 0.82rem;
       font-weight: 600;
       color: #fff;
       white-space: nowrap;
-      text-overflow: ellipsis;
       overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
     }
-
-    .user-role {
+    .panel-tag {
       font-size: 0.7rem;
       color: var(--text-muted);
+      line-height: 1.2;
     }
 
-    /* Main Content Area */
-    .main-stage {
+    .panel-icons {
+      display: flex;
+      gap: 2px;
+      color: var(--header-secondary);
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--header-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-modifier-hover);
+      color: #fff;
+    }
+
+    /* 3. Center Chat Area */
+    .chat-container {
       flex: 1;
       display: flex;
       flex-direction: column;
+      background-color: var(--bg-primary);
       min-width: 0;
-      background: var(--chat-bg);
     }
 
-    .top-bar {
-      height: 52px;
-      padding: 0 20px;
-      border-bottom: 1px solid #1e1f22;
+    .chat-header {
+      height: 48px;
+      padding: 0 16px;
+      border-bottom: 1px solid #1f2023;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
       flex-shrink: 0;
-      background: rgba(34, 36, 40, 0.95);
     }
 
-    .top-title {
+    .chat-header-left {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 700;
-      font-size: 0.98rem;
+      min-width: 0;
     }
 
-    .top-desc {
-      font-size: 0.82rem;
+    .mobile-toggle {
+      display: none;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .header-hash {
+      font-size: 1.35rem;
+      color: #80848e;
+      font-weight: 500;
+    }
+
+    .header-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--header-primary);
+      white-space: nowrap;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 20px;
+      background-color: var(--border-subtle);
+      margin: 0 4px;
+    }
+
+    .header-topic {
+      font-size: 0.84rem;
       color: var(--text-muted);
-      border-left: 1px solid var(--border);
-      padding-left: 12px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .mobile-menu-btn {
-      display: none;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .feed-scroll {
+    .messages-wrapper {
       flex: 1;
       overflow-y: auto;
-      padding: 24px 28px 60px;
+      padding: 20px 0 24px;
     }
 
-    .channel-view {
+    .channel-pane {
       display: none;
-      max-width: 840px;
-      margin: 0 auto;
-      animation: fadeUp 0.22s ease;
     }
 
-    .channel-view.active {
+    .channel-pane.active {
       display: block;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Discord Channel Start Banner */
+    .channel-welcome {
+      padding: 16px 20px 20px;
+      margin: 0 16px 16px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    /* Welcome Banner inside Channel */
-    .channel-intro {
-      padding-bottom: 18px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .intro-icon {
-      width: 52px;
-      height: 52px;
+    .welcome-circle {
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      background: var(--card-bg);
+      background-color: #41434a;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #a5b4fc;
-      margin-bottom: 12px;
-    }
-
-    .channel-intro h1 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin-bottom: 6px;
+      font-size: 2.2rem;
       color: #fff;
+      margin-bottom: 12px;
+      font-weight: 600;
     }
 
-    .channel-intro p {
-      color: var(--text-secondary);
+    .channel-welcome h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--header-primary);
+      margin-bottom: 6px;
+    }
+
+    .channel-welcome p {
+      color: var(--text-muted);
       font-size: 0.95rem;
     }
 
-    /* Message / Post Blocks */
-    .msg-block {
+    /* Native Discord Message Row */
+    .dc-message {
       display: flex;
-      gap: 14px;
-      margin-bottom: 22px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      gap: 16px;
+      padding: 6px 20px;
+      margin-top: 10px;
+      position: relative;
+      transition: background 0.08s;
     }
 
-    .msg-avatar {
+    .dc-message:hover {
+      background-color: rgba(4, 4, 5, 0.07);
+    }
+
+    .dc-ava {
       width: 40px;
       height: 40px;
       border-radius: 50%;
@@ -379,1001 +482,475 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.85rem;
-      flex-shrink: 0;
+      font-size: 0.88rem;
       color: #fff;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    .msg-body {
+    .dc-content {
       flex: 1;
       min-width: 0;
     }
 
-    .msg-header {
+    .dc-meta {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 3px;
       flex-wrap: wrap;
     }
 
-    .msg-author {
-      font-weight: 700;
-      font-size: 0.95rem;
+    .dc-username {
+      font-weight: 600;
+      font-size: 0.98rem;
       color: #fff;
     }
 
-    .role-tag {
-      font-size: 0.7rem;
+    .dc-username.gorkem { color: #818cf8; }
+    .dc-username.yagmur { color: #f472b6; }
+    .dc-username.scholar { color: #4ade80; }
+
+    .bot-tag {
+      background-color: var(--brand);
+      color: #fff;
+      font-size: 0.65rem;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 1px 5px;
+      border-radius: 3px;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      vertical-align: middle;
     }
 
-    .tag-author { background: var(--blurple); color: #fff; }
-    .tag-coauthor { background: var(--pink); color: #fff; }
-    .tag-theory { background: rgba(35, 165, 90, 0.2); color: #4ade80; border: 1px solid rgba(35, 165, 90, 0.4); }
-    .tag-discord { background: rgba(88, 101, 242, 0.2); color: #a5b4fc; }
-    .tag-reddit { background: rgba(255, 69, 0, 0.2); color: #ff8b60; }
-    .tag-tiktok { background: rgba(0, 242, 234, 0.16); color: #67e8f9; }
-
-    .msg-time {
-      font-size: 0.75rem;
+    .dc-timestamp {
+      font-size: 0.74rem;
       color: var(--text-muted);
     }
 
-    .msg-text p {
-      color: #dcddde;
+    .dc-body p {
+      color: var(--text-normal);
+      margin-bottom: 8px;
       font-size: 0.95rem;
-      margin-bottom: 10px;
+      line-height: 1.58;
     }
 
-    .msg-text p:last-child {
-      margin-bottom: 0;
+    .dc-body p:last-child { margin-bottom: 0; }
+
+    /* Discord Rich Embed */
+    .dc-embed {
+      margin-top: 8px;
+      max-width: 620px;
+      background-color: var(--bg-secondary);
+      border-left: 4px solid var(--brand);
+      border-radius: 4px;
+      padding: 12px 16px;
     }
 
-    /* Embed Cards inside Messages */
-    .embed-box {
-      margin-top: 12px;
-      background: #1e1f22;
-      border-left: 4px solid var(--blurple);
-      border-radius: 4px 8px 8px 4px;
-      padding: 12px 14px;
-    }
+    .dc-embed.green { border-left-color: var(--green); }
+    .dc-embed.yellow { border-left-color: var(--yellow); }
+    .dc-embed.red { border-left-color: var(--red); }
+    .dc-embed.reddit { border-left-color: #ff4500; }
+    .dc-embed.tiktok { border-left-color: #00f2ea; }
 
-    .embed-box.reddit { border-left-color: var(--reddit); }
-    .embed-box.tiktok { border-left-color: var(--tiktok); }
-    .embed-box.warn { border-left-color: var(--yellow); }
-
-    .embed-title {
+    .embed-author {
+      font-size: 0.76rem;
       font-weight: 700;
-      font-size: 0.9rem;
-      color: #fff;
+      color: var(--header-secondary);
       margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
-    .embed-desc {
+    .embed-heading {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .embed-text {
       font-size: 0.88rem;
-      color: var(--text-secondary);
+      color: var(--text-normal);
+      line-height: 1.55;
     }
 
-    /* Interactive Reaction Pills */
-    .reactions {
+    .embed-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .embed-field strong {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--header-primary);
+    }
+
+    .embed-field span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Reactions */
+    .dc-reactions {
       display: flex;
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 8px;
       flex-wrap: wrap;
     }
 
-    .react-pill {
-      background: #1e1f22;
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      cursor: pointer;
+    .reaction-chip {
+      background-color: var(--bg-secondary);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 0.82rem;
+      color: var(--header-secondary);
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: all 0.15s;
+      cursor: pointer;
       user-select: none;
+      transition: all 0.12s;
     }
 
-    .react-pill:hover {
-      border-color: var(--blurple);
+    .reaction-chip:hover {
+      background-color: #35373c;
+      border-color: #4e5058;
     }
 
-    .react-pill.reacted {
-      background: var(--blurple-soft);
-      border-color: var(--blurple);
+    .reaction-chip.active {
+      background-color: rgba(88, 101, 242, 0.2);
+      border-color: var(--brand);
       color: #fff;
     }
 
-    /* Simulated Live Feed / Reddit Thread */
-    .sim-thread {
-      background: #18191c;
-      border: 1px solid var(--border);
+    /* Bottom Message Input Box */
+    .chat-input-area {
+      padding: 0 16px 20px;
+      flex-shrink: 0;
+    }
+
+    .chat-input-box {
+      background-color: var(--channel-textarea);
       border-radius: 8px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-
-    .sim-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .sim-item {
-      padding: 8px 10px;
-      background: var(--card-bg);
-      border-radius: 6px;
-      margin-bottom: 8px;
-      font-size: 0.88rem;
-    }
-
-    .sim-item:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Comparison Table */
-    .table-box {
-      overflow-x: auto;
-      margin-top: 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: #1e1f22;
-      color: #fff;
-    }
-
-    tr:last-child td { border-bottom: none; }
-
-    /* Next Channel Prompt */
-    .next-channel-bar {
-      margin-top: 24px;
-      padding: 12px 16px;
-      background: #1e1f22;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      padding: 10px 14px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .next-channel-bar span {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
+    .plus-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #b5bac1;
+      color: var(--bg-primary);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
     }
 
-    .jump-btn {
-      background: var(--blurple);
-      color: #fff;
+    .chat-input-box input {
+      flex: 1;
+      background: transparent;
       border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
+      outline: none;
+      color: var(--text-normal);
       font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
+      font-size: 0.94rem;
     }
 
-    .jump-btn:hover {
-      background: #4752c4;
+    .chat-input-box input::placeholder {
+      color: #6d6f78;
     }
 
-    /* Right Members / Info Sidebar */
-    .members-sidebar {
-      width: 250px;
-      background-color: var(--sidebar-bg);
-      border-left: 1px solid #1e1f22;
-      padding: 16px 12px;
+    .send-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* 4. Right Members Sidebar */
+    .members-list {
+      width: 244px;
+      background-color: var(--bg-secondary);
+      padding: 20px 8px 20px 16px;
       overflow-y: auto;
       flex-shrink: 0;
     }
 
-    .member-group {
-      margin-bottom: 18px;
-    }
-
-    .member-group-title {
-      font-size: 0.7rem;
+    .members-role-title {
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       color: var(--text-muted);
-      margin-bottom: 8px;
-      padding-left: 6px;
+      margin: 16px 0 6px 8px;
     }
 
-    .member-item {
+    .members-role-title:first-child { margin-top: 0; }
+
+    .member-row {
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 6px;
-      border-radius: 6px;
-      transition: all 0.2s;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 4px;
+      cursor: pointer;
     }
 
-    .member-item:hover {
-      background: rgba(255, 255, 255, 0.04);
+    .member-row:hover {
+      background-color: var(--bg-modifier-hover);
     }
 
-    .m-ava {
-      width: 30px;
-      height: 30px;
+    .member-ava {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.75rem;
       font-weight: 700;
+      font-size: 0.78rem;
       color: #fff;
-      flex-shrink: 0;
       position: relative;
+      flex-shrink: 0;
     }
 
-    .m-meta strong {
-      display: block;
-      font-size: 0.83rem;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
-
-    .m-meta span {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    /* Mysterious Offline Developer Styling */
-    .member-item.offline-dev {
-      opacity: 0.68;
-      cursor: pointer;
-      border: 1px dashed transparent;
-    }
-
-    .member-item.offline-dev:hover {
-      opacity: 1;
-      background: rgba(16, 185, 129, 0.06);
-      border-color: rgba(16, 185, 129, 0.35);
-    }
-
-    .offline-dot {
-      width: 9px;
-      height: 9px;
+    .dot-online {
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: #4e5058;
-      border: 2px solid var(--sidebar-bg);
+      background-color: var(--green);
+      border: 2px solid var(--bg-secondary);
       position: absolute;
       bottom: -1px;
       right: -1px;
     }
 
-    .dev-badge {
+    .dot-offline {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #80848e;
+      border: 2px solid var(--bg-secondary);
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+    }
+
+    .member-info { min-width: 0; }
+    .member-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--header-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-activity {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Offline Mysterious Developer */
+    .member-row.offline-member {
+      opacity: 0.55;
+      transition: opacity 0.2s, background 0.2s;
+    }
+
+    .member-row.offline-member:hover {
+      opacity: 1;
+      background-color: rgba(16, 185, 129, 0.08);
+    }
+
+    .dev-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
+      background: #111214;
       color: #34d399;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 1px 5px;
-      border-radius: 4px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 1px 4px;
+      border-radius: 3px;
       margin-left: 4px;
     }
 
-    .dev-secret-card {
+    .dev-popup {
       display: none;
-      margin-top: 6px;
-      padding: 9px 10px;
-      background: #111214;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      margin: 6px 8px 0;
+      padding: 10px;
+      background-color: #111214;
+      border: 1px solid rgba(52, 211, 153, 0.35);
       border-radius: 6px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.71rem;
       color: #a7f3d0;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    .dev-secret-card.visible {
-      display: block;
-      animation: fadeUp 0.2s ease;
-    }
-
-    .info-widget {
-      background: #141517;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .info-widget strong {
-      color: #fff;
-      display: block;
-      margin-bottom: 4px;
-    }
+    .dev-popup.open { display: block; }
 
     /* Responsive */
-    @media (max-width: 1024px) {
-      .members-sidebar { display: none; }
+    @media (max-width: 1050px) {
+      .members-list { display: none; }
     }
 
     @media (max-width: 768px) {
-      .server-rail { display: none; }
-      .channel-sidebar {
+      .guilds-bar { display: none; }
+      .channels-sidebar {
         position: fixed;
-        left: -280px;
+        left: -260px;
         top: 0;
         bottom: 0;
-        z-index: 200;
-        transition: left 0.25s ease;
+        z-index: 300;
+        transition: left 0.22s ease;
       }
-      .channel-sidebar.open {
-        left: 0;
-      }
-      .mobile-menu-btn {
-        display: inline-block;
-      }
-      .top-desc { display: none; }
-      .feed-scroll { padding: 18px 14px 50px; }
+      .channels-sidebar.open { left: 0; }
+      .mobile-toggle { display: inline-block; }
+      .header-topic, .header-divider { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Left Server Rail -->
-  <aside class="server-rail" title="MMT0048 Yeni Medya Sunucusu">
-    <div class="rail-icon" onclick="openChannel('ch-genel')">YM</div>
-    <div class="rail-divider"></div>
-    <div class="rail-pill active" onclick="openChannel('ch-discord')" title="Discord Vaka Analizi">DC</div>
-    <div class="rail-pill" onclick="openChannel('ch-reddit')" title="Reddit Vaka Analizi">RD</div>
-    <div class="rail-pill" onclick="openChannel('ch-tiktok')" title="TikTok Vaka Analizi">TT</div>
+  <!-- 1. Guilds Rail -->
+  <nav class="guilds-bar">
+    <div class="guild-wrapper active">
+      <div class="guild-pill"></div>
+      <div class="guild-icon dc-home" onclick="switchChannel('hos-geldiniz')" title="MMT0048 Yeni Medya Sunucusu">YM</div>
+    </div>
+    <div class="guild-sep"></div>
+    <div class="guild-wrapper" id="rail-dc">
+      <div class="guild-pill"></div>
+      <div class="guild-icon" onclick="switchChannel('discord-ornekleri')" title="Discord Örnekleri">DC</div>
+    </div>
+    <div class="guild-wrapper" id="rail-rd">
+      <div class="guild-pill"></div>
+      <div class="guild-icon" onclick="switchChannel('reddit-topluluklari')" title="Reddit Toplulukları">RD</div>
+    </div>
+    <div class="guild-wrapper" id="rail-tt">
+      <div class="guild-pill"></div>
+      <div class="guild-icon" onclick="switchChannel('tiktok-algoritma')" title="TikTok & Algoritma">TT</div>
+    </div>
+  </nav>
+
+  <!-- 2. Channels Sidebar -->
+  <aside class="channels-sidebar" id="channelsSidebar">
+    <div class="guild-header" onclick="switchChannel('hos-geldiniz')">
+      <span>MMT0048 · Yeni Medya</span>
+      <span style="font-size:0.8rem; color:var(--text-muted);">⌄</span>
+    </div>
+
+    <div class="channels-scroll">
+      <div class="category-header">⌄ GENEL &amp; KAVRAMLAR</div>
+      <button class="channel-item active" data-channel="hos-geldiniz" onclick="switchChannel('hos-geldiniz')">
+        <span class="hash-icon">#</span>
+        <span class="channel-name-text">hos-geldiniz</span>
+      </button>
+      <button class="channel-item" data-channel="kavramsal-cerceve" onclick="switchChannel('kavramsal-cerceve')">
+        <span class="hash-icon">#</span>
+        <span class="channel-name-text">kavramsal-cerceve</span>
+      </button>
+      <button class="channel-item" data-channel="bag-kurma-mekanizmalari" onclick="switchChannel('bag-kurma-mekanizmalari')">
+        <span class="hash-icon">#</span>
+        <span class="channel-name-text">bag-kurma-mekanizmalari</span>
+      </button>
+
+      <div class="category-header">⌄ PLATFORM ANALİZLERİ</div>
+      <button class="channel-item" data-channel="discord-ornekleri" onclick="switchChannel('discord-ornekleri')">
+        <span class="hash-icon">#</span>
+        <span class="channel-name-text">discord-ornekleri</span>
+      </button>
+      <button class="channel-item" data-channel="reddit-topluluklari" onclick="switchChannel('reddit-topluluklari')">
+        <span class="hash-icon">#</span>
+        <span class="channel-name-text">reddit-topluluklari</span>
+      </button>
+      <button class="channel-item" data-channel="tiktok-algoritma" onclick="switchChannel('tiktok-algoritma')">
+        <span class="hash-icon">#</span>
+        <span class="channel-name-text">tiktok-algoritma</span>
+      </button>
+
+      <div class="category-header">⌄ ELEŞTİREL BAKIŞ &amp; SONUÇ</div>
+      <button class="channel-item" data-channel="olumlu-etkiler" onclick="switchChannel('olumlu-etkiler')">
+        <span class="hash-icon">#</span>
+        <span class="channel-name-text">olumlu-etkiler</span>
+      </button>
+      <button class="channel-item" data-channel="olumsuz-etkiler" onclick="switchChannel('olumsuz-etkiler')">
+        <span class="hash-icon">#</span>
+        <span class="channel-name-text">olumsuz-etkiler</span>
+      </button>
+      <button class="channel-item" data-channel="analiz-ve-tartisma" onclick="switchChannel('analiz-ve-tartisma')">
+        <span class="hash-icon">#</span>
+        <span class="channel-name-text">analiz-ve-tartisma</span>
+      </button>
+      <button class="channel-item" data-channel="kaynakca" onclick="switchChannel('kaynakca')">
+        <span class="hash-icon">#</span>
+        <span class="channel-name-text">kaynakca</span>
+      </button>
+
+      <div class="category-header">⌄ SES KANALLARI</div>
+      <div class="voice-preview">
+        <span>🔊</span>
+        <span>Araştırma Odası #1</span>
+      </div>
+      <div class="voice-users">
+        <div class="voice-user">
+          <div class="mini-ava" style="background:#5865f2;">GÇ</div>
+          <span>Görkem Çınar</span>
+        </div>
+        <div class="voice-user">
+          <div class="mini-ava" style="background:#ec4899;">YD</div>
+          <span>Yağmur Demir</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Discord User Bar -->
+    <div class="user-panel">
+      <div class="user-profile-btn">
+        <div class="panel-ava">
+          GÇ
+          <span class="status-badge"></span>
+        </div>
+        <div class="panel-text">
+          <div class="panel-name">Görkem &amp; Yağmur</div>
+          <div class="panel-tag">ŞB.20 · Çevrimiçi</div>
+        </div>
+      </div>
+      <div class="panel-icons">
+        <button class="icon-btn" title="Mikrofon Açık">🎙️</button>
+        <button class="icon-btn" title="Ses Açık">🎧</button>
+        <button class="icon-btn" title="Sunucu Bilgisi" onclick="switchChannel('hos-geldiniz')">⚙️</button>
+      </div>
+    </div>
   </aside>
 
-  <!-- Channel List Sidebar -->
-  <aside class="channel-sidebar" id="sidebar">
-    <div class="server-header">
-      <div class="server-title">
-        <span>Dijital Topluluklar</span>
-        <span style="font-size:0.75rem; color:#23a55a;">● Canlı</span>
-      </div>
-      <div class="server-sub">MMT0048 · Yeni Medya (ŞB.20)</div>
-    </div>
-
-    <div class="channel-list">
-      <div class="cat-label">01 · Teorik Zemin</div>
-      <button class="channel-btn active" data-ch="ch-genel" onclick="openChannel('ch-genel')">
-        <span class="channel-hash">#</span> kavramsal-çerçeve
-      </button>
-      <button class="channel-btn" data-ch="ch-dinamik" onclick="openChannel('ch-dinamik')">
-        <span class="channel-hash">#</span> bağ-kurma-mekanizmaları
-      </button>
-
-      <div class="cat-label">02 · Platform Vaka Odaları</div>
-      <button class="channel-btn" data-ch="ch-discord" onclick="openChannel('ch-discord')">
-        <span class="channel-hash">#</span> discord-üçüncü-mekân
-      </button>
-      <button class="channel-btn" data-ch="ch-reddit" onclick="openChannel('ch-reddit')">
-        <span class="channel-hash">#</span> reddit-alt-kültürler
-      </button>
-      <button class="channel-btn" data-ch="ch-tiktok" onclick="openChannel('ch-tiktok')">
-        <span class="channel-hash">#</span> tiktok-algoritmik-akış
-      </button>
-
-      <div class="cat-label">03 · Analiz & Tartışma</div>
-      <button class="channel-btn" data-ch="ch-elestiri" onclick="openChannel('ch-elestiri')">
-        <span class="channel-hash">#</span> eleştirel-değerlendirme
-      </button>
-      <button class="channel-btn" data-ch="ch-yorum" onclick="openChannel('ch-yorum')">
-        <span class="channel-hash">#</span> araştırmacı-yorumları
-      </button>
-      <button class="channel-btn" data-ch="ch-kaynakca" onclick="openChannel('ch-kaynakca')">
-        <span class="channel-hash">#</span> akademik-kaynakça
-      </button>
-    </div>
-
-    <div class="user-bar">
-      <div class="avatar-stack">
-        <div class="avatar">GÇ</div>
-        <div class="avatar second">
-          YD
-          <span class="status-dot"></span>
-        </div>
-      </div>
-      <div class="user-info">
-        <div class="user-name">Görkem Çınar & Yağmur Demir</div>
-        <div class="user-role">Grup Çalışması · Final Ödevi</div>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Main Chat / Content Stage -->
-  <main class="main-stage">
-    <header class="top-bar">
-      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-        <button class="mobile-menu-btn" onclick="toggleSidebar()">☰ Kanallar</button>
-        <div class="top-title" id="top-channel-title">
-          <span style="color:#80848e;">#</span> kavramsal-çerçeve
-        </div>
-        <div class="top-desc" id="top-channel-desc">
-          Hiç tanımadığımız insanlarla dijital ağlarda nasıl bağ kuruyoruz?
-        </div>
+  <!-- 3. Center Chat Stage -->
+  <main class="chat-container">
+    <header class="chat-header">
+      <div class="chat-header-left">
+        <button class="mobile-toggle" onclick="toggleMobileSidebar()">☰</button>
+        <span class="header-hash">#</span>
+        <span class="header-title" id="headerTitle">hos-geldiniz</span>
+        <div class="header-divider"></div>
+        <span class="header-topic" id="headerTopic">Projenin tanıtımı — Dijital topluluklar ve aidiyet üzerine yeni medya incelemesi</span>
       </div>
     </header>
 
-    <div class="feed-scroll" id="feed-scroll">
+    <div class="messages-wrapper" id="messagesWrapper">
 
-      <!-- CHANNEL 1: KAVRAMSAL ÇERÇEVE -->
-      <div id="ch-genel" class="channel-view active">
-        <div class="channel-intro">
-          <div class="intro-icon">#</div>
-          <h1>Dijital Topluluklar: Hiç Tanımadığımız İnsanlarla Nasıl Bağ Kuruyoruz?</h1>
-          <p>
-            <strong>#kavramsal-çerçeve</strong> kanalına hoş geldiniz. Bu etkileşimli inceleme, <strong>MMT0048 Yeni Medya (ŞB.20)</strong> dersi kapsamında <strong>Görkem Çınar</strong> ve <strong>Yağmur Demir</strong> tarafından iki kişilik grup ödevi olarak hazırlanmıştır. Sol menüdeki kanallar arasında gezerek konunun teorik temelini, platform analizlerini ve eleştirel değerlendirmesini inceleyebilirsiniz.
-          </p>
-        </div>
-
-        <div class="msg-block">
-          <div class="msg-avatar" style="background:#5865f2;">GÇ</div>
-          <div class="msg-body">
-            <div class="msg-header">
-              <span class="msg-author">Görkem Çınar</span>
-              <span class="role-tag tag-author">Araştırmacı</span>
-              <span class="msg-time">Giriş Analizi</span>
-            </div>
-            <div class="msg-text">
-              <p>
-                Geleneksel sosyolojide topluluk (<em>cemaat</em>) kavramı doğrudan <strong>fiziksel mekâna</strong> bağlıydı: aynı mahallede yaşamak, aynı okul sıralarını paylaşmak veya aynı iş yerinde çalışmak sosyal bağların temel koşuluydu. Ancak yeni medya teknolojilerinin yaygınlaşmasıyla birlikte insan ilişkileri coğrafi zorunluluktan kurtularak <strong>ortak ilgi alanları, duygusal ihtiyaçlar ve kültürel pratikler</strong> etrafında yeniden örgütlendi.
-              </p>
-              <p>
-                Bugün hiç yüz yüze gelmediğimiz, gerçek adını dahi bilmediğimiz insanlarla aynı Discord ses kanalında saatlerce sohbet edebiliyor, Reddit'te hayatımızdaki en özel sorunlara tavsiye isteyebiliyor veya TikTok yorumlarında ortak bir mizah diliyle anında "biz" duygusu kurabiliyoruz.
-              </p>
-            </div>
-            <div class="reactions">
-              <button class="react-pill reacted" onclick="toggleReact(this)">🌐 Mekândan Bağımsızlık <span>14</span></button>
-              <button class="react-pill" onclick="toggleReact(this)">🤝 Ortak İlgi <span>9</span></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="msg-block">
-          <div class="msg-avatar" style="background:#23a55a;">HR</div>
-          <div class="msg-body">
-            <div class="msg-header">
-              <span class="msg-author">Howard Rheingold</span>
-              <span class="role-tag tag-theory">Kuramcı Alıntısı</span>
-              <span class="msg-time">The Virtual Community (1993)</span>
-            </div>
-            <div class="msg-text">
-              <p>
-                İnternet tabanlı sosyal kümelenmeleri ilk kez <strong>"Sanal Cemaatler" (Virtual Communities)</strong> olarak kavramsallaştıran Rheingold, bu yapıları şöyle tanımlar:
-              </p>
-              <div class="embed-box">
-                <div class="embed-title">Sanal Cemaat Tanımı</div>
-                <div class="embed-desc">
-                  “Sanal topluluklar, yeterli sayıda insanın kamusal tartışmaları insani duygularla yeterince uzun süre sürdürmesi sonucunda siber uzamda kişisel ilişkiler ağları oluşturmasıyla ortaya çıkan sosyal kümelenmelerdir.”
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="msg-block">
-          <div class="msg-avatar" style="background:#0ea5e9;">MC</div>
-          <div class="msg-body">
-            <div class="msg-header">
-              <span class="msg-author">Manuel Castells</span>
-              <span class="role-tag tag-theory">Kuramcı Alıntısı</span>
-              <span class="msg-time">Ağ Toplumu</span>
-            </div>
-            <div class="msg-text">
-              <p>
-                Castells'e göre dijital ağlar bireyleri yalnızlaştırmaz; aksine <strong>"ağ bireyciliği" (networked individualism)</strong> adı verilen yeni bir sosyallik biçimi üretir. Bireyler artık doğdukları sabit gruplara mahkûm değildir; kendi ilgi düğümlerini seçerek birden fazla dijital topluluğa eşzamanlı bağlanabilirler.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="next-channel-bar">
-          <span>Sıradaki oda: Yabancıları birbirine bağlayan psikolojik ve teknolojik mekanizmalar</span>
-          <button class="jump-btn" onclick="openChannel('ch-dinamik')">#bağ-kurma-mekanizmaları →</button>
-        </div>
-      </div>
-
-      <!-- CHANNEL 2: BAĞ KURMA MEKANİZMALARI -->
-      <div id="ch-dinamik" class="channel-view">
-        <div class="channel-intro">
-          <div class="intro-icon">#</div>
-          <h1>Yabancıları "Biz" Yapan 4 Yeni Medya Mekanizması</h1>
-          <p>Fiziksel dünyada birbirini tanımayan insanların dijital ortamda kısa sürede samimiyet kurmasını sağlayan iletişim dinamikleri.</p>
-        </div>
-
-        <div class="msg-block">
-          <div class="msg-avatar" style="background:#ec4899;">YD</div>
-          <div class="msg-body">
-            <div class="msg-header">
-              <span class="msg-author">Yağmur Demir</span>
-              <span class="role-tag tag-coauthor">Araştırmacı</span>
-            </div>
-            <div class="msg-text">
-              <p><strong>1. Kontrollü Anonimlik ve Çevrimiçi Ket Vurma Kalkması (Online Disinhibition):</strong></p>
-              <p>
-                Psikolog John Suler'ın kavramsallaştırdığı üzere takma ad (nickname) ve avatar kullanımı; kişiyi dış görünüş, yaş, statü ve toplumsal önyargı baskısından kurtarır. Birey kendini yargılanma korkusu olmadan daha hızlı açar (<em>self-disclosure</em>), bu da güven bağını hızlandırır.
-              </p>
-              <p><strong>2. Ortak Jargon, Mizah ve Sembolik Sınırlar:</strong></p>
-              <p>
-                Her topluluk kendi iç dilini üretir (sunucu emojileri, subreddit kuralları, ortak meme kalıpları). Bu kodları bilmek grup içi aidiyeti güçlendirirken "içeridekiler" ile "dışarıdakiler" arasında görünmez bir kültürel sınır çizer.
-              </p>
-              <p><strong>3. Senkron ve Asenkron İletişimin Hibritliği:</strong></p>
-              <p>
-                Eski forumlar yalnızca gecikmeli (asenkron) yazışmaya dayanırken modern platformlar eşzamanlı (senkron) sesli sohbet, ekran paylaşımı ve canlı akışı birleştirir. Birlikte oyun oynarken veya ders çalışırken açık kalan ses kanalı, "aynı odada bulunma" hissini simüle eder.
-              </p>
-              <p><strong>4. "Uzun Kuyruk" (Long Tail) ve Algoritmik Eşleşme:</strong></p>
-              <p>
-                Chris Anderson'ın belirttiği gibi dijital ağlar, fiziksel çevrede asla yan yana gelemeyecek kadar niş ilgi alanlarına sahip kişileri algoritmik önerilerle buluşturur.
-              </p>
-            </div>
-            <div class="reactions">
-              <button class="react-pill reacted" onclick="toggleReact(this)">🎭 Anonimlik Etkisi <span>11</span></button>
-              <button class="react-pill" onclick="toggleReact(this)">🎙️ Eşzamanlılık <span>8</span></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="next-channel-bar">
-          <span>Sıradaki oda: Discord'un modern "Üçüncü Mekân" olarak işlevi</span>
-          <button class="jump-btn" onclick="openChannel('ch-discord')">#discord-üçüncü-mekân →</button>
-        </div>
-      </div>
-
-      <!-- CHANNEL 3: DISCORD VAKA -->
-      <div id="ch-discord" class="channel-view">
-        <div class="channel-intro">
-          <div class="intro-icon" style="color:#a5b4fc;">DC</div>
-          <h1>Vaka Analizi 1: Discord ve "Dijital Üçüncü Mekân"</h1>
-          <p>Sunucu mimarisi, ses kanalları ve rol hiyerarşisi üzerinden inşa edilen yüksek bağlılıklı topluluklar.</p>
-        </div>
-
-        <div class="msg-block">
-          <div class="msg-avatar" style="background:#5865f2;">GÇ</div>
-          <div class="msg-body">
-            <div class="msg-header">
-              <span class="msg-author">Görkem Çınar</span>
-              <span class="role-tag tag-discord">Discord Vaka İncelemesi</span>
-            </div>
-            <div class="msg-text">
-              <p>
-                Sosyolog Ray Oldenburg, insanların ev (birinci mekân) ve iş/okul (ikinci mekân) dışında gönüllü olarak sosyalleştiği mahalle kahvelerini ve parkları <strong>"Üçüncü Mekân" (Third Place)</strong> olarak tanımlar. Günümüzde Discord sunucuları bu işlevi dijital ortama taşımıştır.
-              </p>
-              <p>
-                Discord'da insanlar yalnızca belirli bir bilgiyi aramak için değil, <strong>birlikte vakit geçirmek (hanging out)</strong> için bulunur. Ses kanallarında mikrofon kapalı bile olsa "orada bulunmak", kullanıcıya sürekli erişilebilir bir arkadaş çevresi hissi verir.
-              </p>
-
-              <div class="sim-thread">
-                <span class="sim-label">● Canlı Sunucu Etkileşim Simülasyonu — #genel-sohbet</span>
-                <div class="sim-item">
-                  <strong>@Kaan_34 (Moderatör):</strong> Beyler akşam 21:00'de turnuva maçı analizini sesli kanalda birlikte izliyoruz, yeni gelenler de çekinmeden gelsin.
-                </div>
-                <div class="sim-item">
-                  <strong>@Mert_İst (Yeni Üye):</strong> Selamlar, sunucuya dün katıldım kimseyi tanımıyorum ama yayına gelebilirim.
-                </div>
-                <div class="sim-item">
-                  <strong>@Ece_Design (Kıdemli Üye):</strong> Hoş geldin Mert! Rol seçimi kanalından ilgi alanını işaretle, maçtan sonra da sohbete devam ederiz.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="next-channel-bar">
-          <span>Sıradaki oda: Kimlikten bağımsız konu merkezli dayanışma ağı</span>
-          <button class="jump-btn" onclick="openChannel('ch-reddit')">#reddit-alt-kültürler →</button>
-        </div>
-      </div>
-
-      <!-- CHANNEL 4: REDDIT VAKA -->
-      <div id="ch-reddit" class="channel-view">
-        <div class="channel-intro">
-          <div class="intro-icon" style="color:#ff8b60;">RD</div>
-          <h1>Vaka Analizi 2: Reddit ve Konu Merkezli Kolektif Dayanışma</h1>
-          <p>Profil fotoğrafı ve takipçi sayısının önemsizleştiği, "kim olduğunun" değil "ne paylaştığının" belirleyici olduğu alt-kültürler.</p>
-        </div>
-
-        <div class="msg-block">
-          <div class="msg-avatar" style="background:#ff4500;">YD</div>
-          <div class="msg-body">
-            <div class="msg-header">
-              <span class="msg-author">Yağmur Demir</span>
-              <span class="role-tag tag-reddit">Reddit Vaka İncelemesi</span>
-            </div>
-            <div class="msg-text">
-              <p>
-                Instagram veya X gibi benlik sunumuna (<em>self-presentation</em>) dayalı platformların aksine Reddit, <strong>subreddit</strong> adı verilen konu başlıkları etrafında örgütlenir. Kullanıcılar gerçek kimliklerini bilmedikleri insanlara uzun rehberler yazar, kariyer tavsiyeleri verir veya zor zamanlarda moral desteği sunar.
-              </p>
-              <p>
-                <strong>Upvote/Downvote</strong> mekanizması, topluluk normlarına uygun ve yapıcı katkıları yukarı taşıyarak yabancılar arasında güvene dayalı kolektif bir hafıza inşa eder.
-              </p>
-
-              <div class="sim-thread">
-                <span class="sim-label">▲ r/UniversiteYardim — En Çok Oylanan Yorum Zinciri</span>
-                <div class="sim-item">
-                  <strong>u/gece_yolcusu (OP):</strong> Şehir dışına yeni taşındım, hiç arkadaşım yok ve bölüme alışmakta zorlanıyorum. Tavsiyesi olan var mı?
-                </div>
-                <div class="sim-item">
-                  <strong>u/kampus_rehberi [▲ 412 Upvote]:</strong> İlk ay herkes aynı şeyi hissediyor dostum. Kampüsteki spor ve kültür kulüplerine gir, hatta aynı şehirdeysek haftaya kahve içelim.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="next-channel-bar">
-          <span>Sıradaki oda: Algoritmaların anlık olarak birleştirdiği mikro-topluluklar</span>
-          <button class="jump-btn" onclick="openChannel('ch-tiktok')">#tiktok-algoritmik-akış →</button>
-        </div>
-      </div>
-
-      <!-- CHANNEL 5: TIKTOK VAKA -->
-      <div id="ch-tiktok" class="channel-view">
-        <div class="channel-intro">
-          <div class="intro-icon" style="color:#67e8f9;">TT</div>
-          <h1>Vaka Analizi 3: TikTok ve Algoritmik Mikro-Topluluklar</h1>
-          <p>Üyelik gerektirmeyen, "For You" algoritmasının ortak beğeni ve sesler üzerinden kurduğu akışkan cemaatler.</p>
-        </div>
-
-        <div class="msg-block">
-          <div class="msg-avatar" style="background:#0891b2;">GÇ</div>
-          <div class="msg-body">
-            <div class="msg-header">
-              <span class="msg-author">Görkem Çınar & Yağmur Demir</span>
-              <span class="role-tag tag-tiktok">TikTok Vaka İncelemesi</span>
-            </div>
-            <div class="msg-text">
-              <p>
-                TikTok'ta topluluklar bir sunucuya katılarak değil, <strong>algoritmik eşleşme</strong> ile oluşur. Kullanıcının izleme süresi ve etkileşimleri benzer içerikleri tüketen milyonlarca yabancıyı aynı görünmez havuzda toplar (<em>#BookTok, #FilmTok</em> veya belirli bir mizah akımı gibi).
-              </p>
-              <p>
-                <strong>Duet ve Stitch</strong> özellikleri sayesinde kullanıcılar birbirini hiç tanımasa bile aynı video zincirine eklemlenerek ortak bir kültürel üretimin parçası olur; yorumlar bölümü ise anlık duygudaşlık kurulan kamusal bir meydana dönüşür.
-              </p>
-
-              <div class="table-box">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Platform</th>
-                      <th>Bağ Kurma Aracı</th>
-                      <th>İletişim Ritmi</th>
-                      <th>Topluluk Yapısı</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>Discord</strong></td>
-                      <td>Sesli odalar, sunucu rolleri</td>
-                      <td>Eşzamanlı (Senkron)</td>
-                      <td>Yüksek bağlılıklı kapalı/yarı-kapalı gruplar</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Reddit</strong></td>
-                      <td>Konu başlıkları, upvote sistemi</td>
-                      <td>Gecikmeli (Asenkron)</td>
-                      <td>Bilgi ve deneyim paylaşımına dayalı dayanışma</td>
-                    </tr>
-                    <tr>
-                      <td><strong>TikTok</strong></td>
-                      <td>Algoritma, ortak ses, yorum akışı</td>
-                      <td>Hızlı ve döngüsel</td>
-                      <td>Akışkan, anlık kültürel mikro-topluluklar</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="next-channel-bar">
-          <span>Sıradaki oda: Yankı odaları, parasosyal bağlar ve eleştirel analiz</span>
-          <button class="jump-btn" onclick="openChannel('ch-elestiri')">#eleştirel-değerlendirme →</button>
-        </div>
-      </div>
-
-      <!-- CHANNEL 6: ELEŞTİREL DEĞERLENDİRME -->
-      <div id="ch-elestiri" class="channel-view">
-        <div class="channel-intro">
-          <div class="intro-icon" style="color:#f0b232;">!</div>
-          <h1>Eleştirel Değerlendirme: Fırsatlar ve Görünmeyen Riskler</h1>
-          <p>Dijital toplulukların birleştirici gücünün yanında barındırdığı sosyolojik ve psikolojik kırılganlıklar.</p>
-        </div>
-
-        <div class="msg-block">
-          <div class="msg-avatar" style="background:#23a55a;">+</div>
-          <div class="msg-body">
-            <div class="msg-header">
-              <span class="msg-author">Güçlendirici Boyutlar</span>
-              <span class="role-tag tag-theory">Kapsayıcılık & Dayanışma</span>
-            </div>
-            <div class="msg-text">
-              <p>• <strong>Coğrafi ve Sosyal Engellerin Aşılması:</strong> Fiziksel çevresinde kendi ilgi alanını paylaşan kimseyi bulamayan bireyler için yalnızlığı azaltan güvenli alanlar yaratır.</p>
-              <p>• <strong>Akran Öğrenmesi ve Hızlı Örgütlenme:</strong> Yabancı dil pratiğinden yazılım geliştirmeye, kriz anlarında yardım kampanyalarından bilgi doğrulamaya kadar kolektif fayda üretir.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="msg-block">
-          <div class="msg-avatar" style="background:#f23f43;">!</div>
-          <div class="msg-body">
-            <div class="msg-header">
-              <span class="msg-author">Eleştirel Riskler</span>
-              <span class="role-tag tag-reddit">Sorunsallar</span>
-            </div>
-            <div class="msg-text">
-              <div class="embed-box warn">
-                <div class="embed-title">1. Yankı Odaları (Echo Chambers) ve Kutuplaşma</div>
-                <div class="embed-desc">Algoritmalar kullanıcıyı yalnızca kendi gibi düşünen kişilerle bir araya getirdiğinde farklı fikirlere tahammülsüzlük ve radikalleşme riski artar.</div>
-              </div>
-              <div class="embed-box warn">
-                <div class="embed-title">2. Parasosyal ve Tek Taraflı İlişkiler</div>
-                <div class="embed-desc">Özellikle canlı yayın ve fenomen topluluklarında izleyici, kendisini tanımayan bir içerik üreticisiyle gerçek bir arkadaşlık kurduğu yanılsamasına kapılabilir.</div>
-              </div>
-              <div class="embed-box warn">
-                <div class="embed-title">3. Kırılganlık ve "Hayaletleme" (Ghosting)</div>
-                <div class="embed-desc">Fiziksel topluluklardaki sosyal sorumluluk bağının zayıflığı nedeniyle dijital ilişkiler tek bir engelleme veya sunucudan çıkışla aniden sonlanabilmektedir.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="next-channel-bar">
-          <span>Sıradaki oda: Araştırmacıların kendi yorumları ve sonuç değerlendirmesi</span>
-          <button class="jump-btn" onclick="openChannel('ch-yorum')">#araştırmacı-yorumları →</button>
-        </div>
-      </div>
-
-      <!-- CHANNEL 7: KİŞİSEL YORUMLAR -->
-      <div id="ch-yorum" class="channel-view">
-        <div class="channel-intro">
-          <div class="intro-icon">★</div>
-          <h1>Kişisel Değerlendirme ve Sonuç</h1>
-          <p>Görkem Çınar ve Yağmur Demir'in yeni medya ve dijital topluluk pratikleri üzerine özgün değerlendirmeleri.</p>
-        </div>
-
-        <div class="msg-block">
-          <div class="msg-avatar" style="background:#5865f2;">GÇ</div>
-          <div class="msg-body">
-            <div class="msg-header">
-              <span class="msg-author">Görkem Çınar</span>
-              <span class="role-tag tag-author">Değerlendirme</span>
-              <span class="msg-time">Sonuç Notu 1</span>
-            </div>
-            <div class="msg-text">
-              <p>
-                Dijital topluluklara yönelik geleneksel eleştiriler, ekran başında kurulan ilişkileri çoğu zaman "sahte" veya "yüz yüze iletişimin zayıf bir ikamesi" olarak görme eğilimindedir. Oysa günümüz internet kullanıcılarının pratiklerine yakından baktığımızda, dijital bağların fiziksel sosyalliği yok etmekten ziyade <strong>yeni ve hibrit bir aidiyet biçimi</strong> ürettiğini görüyoruz. Hiç yüz yüze gelmediğimiz biriyle aynı Discord kanalında ortak bir hedefe odaklanmak veya aynı mizah kalıbına gülmek, modern kent yaşamının bireyselleştirdiği insan için son derece gerçek duygusal karşılıklar üretmektedir.
-              </p>
-            </div>
-            <div class="reactions">
-              <button class="react-pill reacted" onclick="toggleReact(this)">💡 Katılıyorum <span>19</span></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="msg-block">
-          <div class="msg-avatar" style="background:#ec4899;">YD</div>
-          <div class="msg-body">
-            <div class="msg-header">
-              <span class="msg-author">Yağmur Demir</span>
-              <span class="role-tag tag-coauthor">Değerlendirme</span>
-              <span class="msg-time">Sonuç Notu 2</span>
-            </div>
-            <div class="msg-text">
-              <p>
-                Bununla birlikte dijital toplulukların sunduğu konfor alanlarının aynı zamanda birer <strong>yankı odasına</strong> dönüşme riski göz ardı edilmemelidir. Algoritmaların bizi sürekli kendi benzerlerimizle eşleştirdiği bir ortamda farklı düşüncelerle karşılaşma becerimizi koruyabilmek büyük önem taşıyor. Eleştirel medya okuryazarlığıyla hareket edildiğinde ve anonimliğin verdiği özgürlük empatiyle dengelendiğinde dijital topluluklar, sınırları aşan güçlü bir dayanışma ve üretim alanına dönüşmektedir.
-              </p>
-            </div>
-            <div class="reactions">
-              <button class="react-pill reacted" onclick="toggleReact(this)">👏 Analiz <span>16</span></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="next-channel-bar">
-          <span>Son oda: İncelemede yararlanılan akademik kaynaklar</span>
-          <button class="jump-btn" onclick="openChannel('ch-kaynakca')">#akademik-kaynakça →</button>
-        </div>
-      </div>
-
-      <!-- CHANNEL 8: KAYNAKÇA -->
-      <div id="ch-kaynakca" class="channel-view">
-        <div class="channel-intro">
-          <div class="intro-icon">📚</div>
-          <h1>Akademik Kaynakça ve Grup Künyesi</h1>
-          <p>Çalışmada başvurulan kuramsal eserler ve ödev teslim bilgileri.</p>
-        </div>
-
-        <div class="msg-block">
-          <div class="msg-avatar" style="background:#5865f2;">YM</div>
-          <div class="msg-body">
-            <div class="msg-header">
-              <span class="msg-author">Görkem Çınar & Yağmur Demir</span>
-              <span class="role-tag tag-author">Kaynakça</span>
-            </div>
-            <div class="msg-text">
-              <p>• Anderson, C. (2006). <em>The Long Tail: Why the Future of Business is Selling Less of More</em>. Hyperion.</p>
-              <p>• Baym, N. K. (2015). <em>Personal Connections in the Digital Age</em> (2nd ed.). Polity Press.</p>
-              <p>• Castells, M. (2008). <em>Ağ Toplumunun Yükselişi</em> (Çev. E. Kılıç). İstanbul Bilgi Üniversitesi Yayınları.</p>
-              <p>• Oldenburg, R. (1999). <em>The Great Good Place: Cafes, Coffee Shops, Bookstores, Bars, Hair Salons, and Other Hangouts at the Heart of a Community</em>. Marlowe & Company.</p>
-              <p>• Rheingold, H. (1993). <em>The Virtual Community: Homesteading on the Electronic Frontier</em>. Addison-Wesley.</p>
-              <p>• Suler, J. (2004). The Online Disinhibition Effect. <em>CyberPsychology & Behavior</em>, 7(3), 321–326.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="next-channel-bar">
-          <span>Sunucu başlangıcına dönmek için:</span>
-          <button class="jump-btn" onclick="openChannel('ch-genel')">#kavramsal-çerçeve ↺</button>
-        </div>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- Right Members & Info Sidebar -->
-  <aside class="members-sidebar">
-    <div class="member-group">
-      <div class="member-group-title">Ödev Künyesi</div>
-      <div class="info-widget">
-        <strong>MMT0048 Yeni Medya (ŞB.20)</strong>
-        Konu #11: Dijital Topluluklar<br>
-        Tür: 2 Kişilik Grup Ödevi<br>
-        Hazırlayanlar:<br>
-        • <strong>Görkem Çınar</strong><br>
-        • <strong>Yağmur Demir</strong><br>
-        Dönem: 2026–2027 Güz
-      </div>
-    </div>
-
-    <div class="member-group">
-      <div class="member-group-title">Çevrimiçi — Araştırmacılar (2)</div>
-      <div class="member-item">
-        <div class="m-ava" style="background:#5865f2;">GÇ</div>
-        <div class="m-meta">
-          <strong>Görkem Çınar</strong>
-          <span>Ortak Yazar</span>
-        </div>
-      </div>
-      <div class="member-item">
-        <div class="m-ava" style="background:#ec4899;">YD</div>
-        <div class="m-meta">
-          <strong>Yağmur Demir</strong>
-          <span>Ortak Yazar</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="member-group">
-      <div class="member-group-title">Kuramcılar & Referanslar (4)</div>
-      <div class="member-item">
-        <div class="m-ava" style="background:#23a55a;">HR</div>
-        <div class="m-meta">
-          <strong>Howard Rheingold</strong>
-          <span>Sanal Cemaatler (1993)</span>
-        </div>
-      </div>
-      <div class="member-item">
-        <div class="m-ava" style="background:#0ea5e9;">MC</div>
-        <div class="m-meta">
-          <strong>Manuel Castells</strong>
-          <span>Ağ Toplumu Kuramı</span>
-        </div>
-      </div>
-      <div class="member-item">
-        <div class="m-ava" style="background:#d97706;">RO</div>
-        <div class="m-meta">
-          <strong>Ray Oldenburg</strong>
-          <span>Üçüncü Mekân (Third Place)</span>
-        </div>
-      </div>
-      <div class="member-item">
-        <div class="m-ava" style="background:#9333ea;">JS</div>
-        <div class="m-meta">
-          <strong>John Suler</strong>
-          <span>Çevrimiçi Ket Vurma Kalkması</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="member-group">
-      <div class="member-group-title">Çevrimdışı — Sistem & Altyapı (1)</div>
-      <div class="member-item offline-dev" onclick="toggleDevNote()" title="Sistem kaydını görüntüle">
-        <div class="m-ava" style="background:#111214; border:1px solid #34d399; color:#34d399; font-family:'JetBrains Mono', monospace;">
-          &lt;/&gt;
-          <span class="offline-dot"></span>
-        </div>
-        <div class="m-meta">
-          <strong>Arda Demircioğlu <span class="dev-badge">DEV</span></strong>
-          <span style="font-family:'JetBrains Mono', monospace; font-size:0.69rem;">Root Architect // Görünmez</span>
-        </div>
-      </div>
-      <div class="dev-secret-card" id="dev-secret">
-        &gt; SYS_NODE: 0xAD_ROOT<br>
-        &gt; ROLE: Platform &amp; UI Architecture<br>
-        &gt; STATUS: Invisible / Ghost Session
-      </div>
-    </div>
-  </aside>
-
-  <script>
-    const channelMeta = {
-      'ch-genel': { title: 'kavramsal-çerçeve', desc: 'Hiç tanımadığımız insanlarla dijital ağlarda nasıl bağ kuruyoruz?' },
-      'ch-dinamik': { title: 'bağ-kurma-mekanizmaları', desc: 'Anonimlik, ortak jargon, eşzamanlılık ve algoritmik eşleşme' },
-      'ch-discord': { title: 'discord-üçüncü-mekân', desc: 'Sesli odalar ve sunucu rolleriyle inşa edilen dijital aidiyet' },
-      'ch-reddit': { title: 'reddit-alt-kültürler', desc: 'Kimlikten bağımsız konu merkezli dayanışma ağları' },
-      'ch-tiktok': { title: 'tiktok-algoritmik-akış', desc: 'For You algoritmasıyla kendiliğinden oluşan mikro-topluluklar' },
-      'ch-elestiri': { title: 'eleştirel-değerlendirme', desc: 'Yankı odaları, parasosyal ilişkiler ve dijital kırılganlık' },
-      'ch-yorum': { title: 'araştırmacı-yorumları', desc: 'Görkem Çınar & Yağmur Demir’in özgün değerlendirmeleri' },
-      'ch-kaynakca': { title: 'akademik-kaynakça', desc: 'Kuramsal referanslar ve grup ödevi künyesi' }
-    };
-
-    function openChannel(channelId) {
-      document.querySelectorAll('.channel-view').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.channel-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-ch') === channelId);
-      });
-
-      const target = document.getElementById(channelId);
-      if (target) target.classList.add('active');
-
-      const meta = channelMeta[channelId];
-      if (meta) {
-        document.getElementById('top-channel-title').innerHTML = `<span style="color:#80848e;">#</span> ${meta.title}`;
-        document.getElementById('top-channel-desc').textContent = meta.desc;
-      }
-
-      document.getElementById('feed-scroll').scrollTo({ top: 0, behavior: 'smooth' });
-      document.getElementById('sidebar').classList.remove('open');
-    }
-
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('open');
-    }
-
-    function toggleDevNote() {
-      document.getElementById('dev-secret').classList.toggle('visible');
-    }
-
-    function toggleReact(el) {
-      const span = el.querySelector('span');
-      let count = parseInt(span.textContent, 10);
-      if (el.classList.contains('reacted')) {
-        el.classList.remove('reacted');
-        span.textContent = count - 1;
-      } else {
-        el.classList.add('reacted');
-        span.textContent = count + 1;
-      }
-    }
-  </script>
-</body>
-</html>
+      <!-- 1. #hos-geldiniz -->
+      <section id="pane-hos-geldiniz" class="channel-pane active">
+        <div class="channel-welcome">
+          <div class="welcome-circle">#</div>
