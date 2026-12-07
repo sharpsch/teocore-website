@@ -266,7 +266,7 @@
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       font-weight: 500;
       cursor: pointer;
       text-align: left;
@@ -459,6 +459,38 @@
       min-width: 0;
     }
 
+    .chat-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .read-time-pill {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .guide-btn {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .guide-btn:hover {
+      background: var(--brand-hover);
+    }
+
     .mobile-toggle {
       display: none;
       background: var(--bg-secondary);
@@ -501,7 +533,7 @@
     .messages-wrapper {
       flex: 1;
       overflow-y: auto;
-      padding: 20px 0 24px;
+      padding: 20px 0 28px;
     }
 
     .channel-pane {
@@ -549,8 +581,8 @@
     .dc-message {
       display: flex;
       gap: 16px;
-      padding: 6px 20px;
-      margin-top: 10px;
+      padding: 8px 20px;
+      margin-top: 12px;
       position: relative;
       transition: background 0.08s;
     }
@@ -576,13 +608,14 @@
     .dc-content {
       flex: 1;
       min-width: 0;
+      max-width: 820px;
     }
 
     .dc-meta {
       display: flex;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       flex-wrap: wrap;
     }
 
@@ -614,21 +647,21 @@
 
     .dc-body p {
       color: var(--text-normal);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-size: 0.95rem;
-      line-height: 1.58;
+      line-height: 1.65;
     }
 
     .dc-body p:last-child { margin-bottom: 0; }
 
     /* Discord Rich Embed */
     .dc-embed {
-      margin-top: 8px;
-      max-width: 620px;
+      margin-top: 10px;
+      max-width: 720px;
       background-color: var(--bg-secondary);
       border-left: 4px solid var(--brand);
       border-radius: 4px;
-      padding: 12px 16px;
+      padding: 14px 18px;
     }
 
     .dc-embed.green { border-left-color: var(--green); }
@@ -636,54 +669,136 @@
     .dc-embed.red { border-left-color: var(--red); }
     .dc-embed.reddit { border-left-color: #ff4500; }
     .dc-embed.tiktok { border-left-color: #00f2ea; }
+    .dc-embed.purple { border-left-color: #a855f7; }
 
     .embed-author {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--header-secondary);
       margin-bottom: 4px;
       text-transform: uppercase;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
     }
 
     .embed-heading {
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       color: #fff;
       margin-bottom: 6px;
     }
 
     .embed-text {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-normal);
-      line-height: 1.55;
+      line-height: 1.62;
+    }
+
+    .embed-text p {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .embed-text p:last-child { margin-bottom: 0; }
+
+    .embed-example-box {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      border-left: 2px solid rgba(255,255,255,0.2);
     }
 
     .embed-fields {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255,255,255,0.06);
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.07);
     }
 
     .embed-field strong {
       display: block;
       font-size: 0.78rem;
       color: var(--header-primary);
+      margin-bottom: 2px;
     }
 
     .embed-field span {
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
+
+    /* Comparison Matrix Table inside Embed */
+    .dc-table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    .dc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    .dc-table th {
+      background: #1e1f22;
+      color: #f2f3f5;
+      padding: 8px 10px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .dc-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: var(--text-normal);
+      vertical-align: top;
+    }
+
+    .dc-table tr:last-child td { border-bottom: none; }
+
+    /* Next Channel Navigation Button */
+    .next-channel-bar {
+      margin: 22px 20px 8px;
+      padding: 12px 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 720px;
+      gap: 12px;
+    }
+
+    .next-channel-bar span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .next-btn {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .next-btn:hover { background: var(--brand-hover); }
 
     /* Reactions */
     .dc-reactions {
       display: flex;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 10px;
       flex-wrap: wrap;
     }
 
@@ -764,7 +879,7 @@
 
     /* 4. Right Members Sidebar */
     .members-list {
-      width: 244px;
+      width: 248px;
       background-color: var(--bg-secondary);
       padding: 20px 8px 20px 16px;
       overflow-y: auto;
@@ -820,11 +935,11 @@
       right: -1px;
     }
 
-    .dot-offline {
+    .dot-sponsor {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background-color: #80848e;
+      background-color: var(--yellow);
       border: 2px solid var(--bg-secondary);
       position: absolute;
       bottom: -1px;
@@ -839,6 +954,9 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .member-activity {
@@ -849,45 +967,99 @@
       text-overflow: ellipsis;
     }
 
-    /* Offline Mysterious Developer */
-    .member-row.offline-member {
-      opacity: 0.58;
-      transition: opacity 0.2s, background 0.2s;
-    }
-
-    .member-row.offline-member:hover {
-      opacity: 1;
-      background-color: rgba(16, 185, 129, 0.08);
-    }
-
-    .dev-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.64rem;
-      background: #111214;
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      padding: 1px 4px;
+    /* Sponsor Badge & Card (teo) */
+    .sponsor-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      background: rgba(240, 178, 50, 0.16);
+      color: #f0b232;
+      border: 1px solid rgba(240, 178, 50, 0.4);
+      padding: 0px 4px;
       border-radius: 3px;
-      margin-left: 4px;
+      text-transform: uppercase;
     }
 
-    .dev-popup {
+    .sponsor-popup {
       display: none;
       margin: 6px 8px 0;
-      padding: 10px;
-      background-color: #111214;
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 10px 12px;
+      background-color: #1e1f22;
+      border: 1px solid rgba(240, 178, 50, 0.4);
       border-radius: 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.71rem;
-      color: #a7f3d0;
+      font-size: 0.76rem;
+      color: var(--text-normal);
       line-height: 1.5;
     }
 
-    .dev-popup.open { display: block; }
+    .sponsor-popup.open { display: block; }
+
+    /* Server Guide Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      max-width: 560px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    .close-modal {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .guide-item {
+      background: var(--bg-secondary);
+      padding: 8px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .guide-item:hover { border-color: var(--brand); }
+    .guide-item strong { display: block; font-size: 0.82rem; color: #fff; }
+    .guide-item span { font-size: 0.75rem; color: var(--text-muted); }
 
     /* Responsive */
-    @media (max-width: 1050px) {
+    @media (max-width: 1080px) {
       .members-list { display: none; }
     }
 
@@ -903,7 +1075,8 @@
       }
       .channels-sidebar.open { left: 0; }
       .mobile-toggle { display: inline-block; }
-      .header-topic, .header-divider { display: none; }
+      .header-topic, .header-divider, .read-time-pill { display: none; }
+      .guide-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -921,7 +1094,62 @@
     <div class="loader-bar-track">
       <div class="loader-bar-fill" id="loaderBar"></div>
     </div>
-    <div class="loader-dev-foot">SYS_INIT // Görkem Çınar &amp; Yağmur Demir</div>
+    <div class="loader-dev-foot">Görkem Çınar &amp; Yağmur Demir · Altyapı Sponsoru: teocore.studio</div>
+  </div>
+
+  <!-- SERVER GUIDE MODAL -->
+  <div class="modal-backdrop" id="guideModal" onclick="closeGuideIfOutside(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📌 MMT0048 Sunucu Rehberi &amp; İçindekiler</h3>
+        <button class="close-modal" onclick="toggleGuideModal()">✕</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--text-normal); line-height:1.55;">
+        Bu çalışma, <strong>Görkem Çınar</strong> ve <strong>Yağmur Demir</strong> tarafından <em>"Dijital topluluklar: Hiç tanımadığımız insanlarla nasıl bağ kuruyoruz?"</em> araştırma sorusu etrafında hazırlanmış etkileşimli bir akademik incelemedir. İstediğiniz bölüme doğrudan atlayabilirsiniz:
+      </p>
+      <div class="guide-grid">
+        <div class="guide-item" onclick="switchChannel('hos-geldiniz'); toggleGuideModal();">
+          <strong>#hos-geldiniz</strong>
+          <span>Proje tanıtımı ve araştırma yöntemi</span>
+        </div>
+        <div class="guide-item" onclick="switchChannel('kavramsal-cerceve'); toggleGuideModal();">
+          <strong>#kavramsal-cerceve</strong>
+          <span>Cemaat, ağ toplumu ve sanal cemaatler</span>
+        </div>
+        <div class="guide-item" onclick="switchChannel('bag-kurma-mekanizmalari'); toggleGuideModal();">
+          <strong>#bag-kurma-mekanizmalari</strong>
+          <span>Ket vurma kalkması, jargon ve yakınlık</span>
+        </div>
+        <div class="guide-item" onclick="switchChannel('discord-ornekleri'); toggleGuideModal();">
+          <strong>#discord-ornekleri</strong>
+          <span>Üçüncü mekân, Study Together &amp; Midjourney</span>
+        </div>
+        <div class="guide-item" onclick="switchChannel('reddit-topluluklari'); toggleGuideModal();">
+          <strong>#reddit-topluluklari</strong>
+          <span>Subreddit kültürü, r/Place ve dayanışma</span>
+        </div>
+        <div class="guide-item" onclick="switchChannel('tiktok-algoritma'); toggleGuideModal();">
+          <strong>#tiktok-algoritma</strong>
+          <span>İlgi grafiği, #BookTok ve Duet kültürü</span>
+        </div>
+        <div class="guide-item" onclick="switchChannel('olumlu-etkiler'); toggleGuideModal();">
+          <strong>#olumlu-etkiler</strong>
+          <span>Kapsayıcılık, akran öğrenmesi, kriz ağı</span>
+        </div>
+        <div class="guide-item" onclick="switchChannel('olumsuz-etkiler'); toggleGuideModal();">
+          <strong>#olumsuz-etkiler</strong>
+          <span>Yankı odaları, parasosyal bağ ve riskler</span>
+        </div>
+        <div class="guide-item" onclick="switchChannel('analiz-ve-tartisma'); toggleGuideModal();">
+          <strong>#analiz-ve-tartisma</strong>
+          <span>Eleştirel sentez &amp; platform matrisi</span>
+        </div>
+        <div class="guide-item" onclick="switchChannel('kaynakca'); toggleGuideModal();">
+          <strong>#kaynakca</strong>
+          <span>APA 7 akademik kaynakça</span>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- 1. Guilds Rail -->
@@ -947,7 +1175,7 @@
 
   <!-- 2. Channels Sidebar -->
   <aside class="channels-sidebar" id="channelsSidebar">
-    <div class="guild-header" onclick="switchChannel('hos-geldiniz')">
+    <div class="guild-header" onclick="toggleGuideModal()">
       <span>MMT0048 · Yeni Medya</span>
       <span style="font-size:0.8rem; color:var(--text-muted);">⌄</span>
     </div>
@@ -1031,7 +1259,7 @@
       <div class="panel-icons">
         <button class="icon-btn" title="Mikrofon Açık">🎙️</button>
         <button class="icon-btn" title="Ses Açık">🎧</button>
-        <button class="icon-btn" title="Yükleme Ekranını Tekrar Oynat" onclick="replayLoader()">🔄</button>
+        <button class="icon-btn" title="Açılış Animasyonunu Tekrar Oynat" onclick="replayLoader()">🔄</button>
       </div>
     </div>
   </aside>
@@ -1046,6 +1274,10 @@
         <div class="header-divider"></div>
         <span class="header-topic" id="headerTopic">Projenin tanıtımı — Dijital topluluklar ve aidiyet üzerine yeni medya incelemesi</span>
       </div>
+      <div class="chat-header-right">
+        <span class="read-time-pill" id="readTimeBadge">~3 dk okuma</span>
+        <button class="guide-btn" onclick="toggleGuideModal()">📌 Sunucu Rehberi</button>
+      </div>
     </header>
 
     <div class="messages-wrapper" id="messagesWrapper">
@@ -1055,7 +1287,7 @@
         <div class="channel-welcome">
           <div class="welcome-circle">#</div>
           <h1>#hos-geldiniz kanalına hoş geldiniz!</h1>
-          <p>Burası <strong>#hos-geldiniz</strong> kanalının başlangıcıdır. Projenin tanıtımı ve araştırma künyesi aşağıda yer almaktadır.</p>
+          <p>Burası <strong>#hos-geldiniz</strong> kanalının başlangıcıdır. Çalışmanın amacı, kuramsal kapsamı ve okuma rehberi aşağıda sunulmuştur.</p>
         </div>
 
         <div class="dc-message">
@@ -1068,37 +1300,40 @@
             </div>
             <div class="dc-body">
               <p>
-                Merhaba! Bu interaktif web platformu, <strong>MMT0048 Yeni Medya (ŞB.20)</strong> dersi final projesi kapsamında <strong>Görkem Çınar</strong> ve <strong>Yağmur Demir</strong> tarafından iki kişilik grup çalışması olarak hazırlanmıştır.
+                Değerli Hocamız ve Ziyaretçilerimiz; bu etkileşimli dijital inceleme platformu, <strong>MMT0048 Yeni Medya (ŞB.20)</strong> dersi kapsamında <strong>Görkem Çınar</strong> ve <strong>Yağmur Demir</strong> tarafından iki kişilik grup projesi olarak hazırlanmıştır.
               </p>
               <p>
-                Çalışmamızda <strong>"Dijital topluluklar: Hiç tanımadığımız insanlarla nasıl bağ kuruyoruz?"</strong> sorusunu ele alıyoruz. Konunun doğasına uygun olarak klasik bir makale düzeni yerine, bizzat incelediğimiz dijital topluluk kültürünü deneyimleten bir <strong>Discord sunucusu arayüzü</strong> tasarladık.
+                Çalışmamızın merkezinde yeni medya sosyolojisinin en temel sorularından biri yer almaktadır: <strong>“Dijital topluluklar: Hiç tanımadığımız insanlarla nasıl bağ kuruyoruz?”</strong> Geleneksel toplumlarda insanları bir araya getiren akrabalık, komşuluk veya aynı fiziksel mekânı paylaşma zorunluluğu, Web 2.0 ve algoritmik ağlar çağında yerini ortak ilgi alanlarına, sembolik mizah diline ve anlık duygusal rezonansa bırakmıştır.
+              </p>
+              <p>
+                Konunun özüne uygun bir anlatım dili kurmak amacıyla çalışmamızı statik bir PDF metni yerine, bizzat incelediğimiz dijital topluluk pratiklerini deneyimleten bir <strong>Discord sunucusu mimarisi</strong> içinde kurguladık.
               </p>
 
               <div class="dc-embed">
-                <div class="embed-author">MMT0048 YENİ MEDYA (ŞB.20) · FİNAL PROJESİ</div>
+                <div class="embed-author">MMT0048 YENİ MEDYA (ŞB.20) · ARAŞTIRMA KÜNYESİ</div>
                 <div class="embed-heading">Dijital Topluluklar: Hiç Tanımadığımız İnsanlarla Nasıl Bağ Kuruyoruz?</div>
                 <div class="embed-text">
-                  Sol taraftaki metin kanallarına tıklayarak kavramsal çerçeveden platform vaka analizlerine, olumlu/olumsuz etkilerden eleştirel değerlendirmelerimize kadar tüm bölümleri inceleyebilirsiniz.
+                  Sol menüdeki 10 tematik kanal boyunca önce kavramsal ve sosyolojik zemini kuruyor, ardından Discord, Reddit ve TikTok platformlarındaki somut topluluk vakalarını inceliyor, olumlu ve olumsuz toplumsal etkileri tartıştıktan sonra eleştirel sentezimize ulaşıyoruz.
                 </div>
                 <div class="embed-fields">
                   <div class="embed-field">
-                    <strong>Hazırlayanlar (Grup)</strong>
+                    <strong>Hazırlayanlar (2 Kişilik Grup)</strong>
                     <span>Görkem Çınar &amp; Yağmur Demir</span>
                   </div>
                   <div class="embed-field">
-                    <strong>Odak Platformlar</strong>
-                    <span>Discord, Reddit, TikTok</span>
+                    <strong>Vaka İncelemesi Platformları</strong>
+                    <span>Discord · Reddit · TikTok</span>
                   </div>
                   <div class="embed-field">
-                    <strong>Dönem</strong>
-                    <span>2026–2027 Güz Dönemi</span>
+                    <strong>Altyapı &amp; Alan Adı Sponsoru</strong>
+                    <span>teo (teocore.studio)</span>
                   </div>
                 </div>
               </div>
             </div>
             <div class="dc-reactions">
               <button class="reaction-chip active" onclick="toggleReaction(this)">👋 <span>18</span></button>
-              <button class="reaction-chip" onclick="toggleReaction(this)">🚀 <span>12</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">📚 <span>14</span></button>
             </div>
           </div>
         </div>
@@ -1113,10 +1348,15 @@
             </div>
             <div class="dc-body">
               <p>
-                İncelemeye başlamak için soldaki <strong>#kavramsal-cerceve</strong> kanalına geçebilir veya en alttaki mesaj kutusunu kullanarak herhangi bir kanala kendi notunuzu bırakabilirsiniz.
+                Her kanalın en altında bir sonraki bölüme geçiş butonu yer almaktadır. Ayrıca en alttaki mesaj kutusunu kullanarak herhangi bir kanala kendi akademik yorumunuzu veya değerlendirme notunuzu ekleyebilirsiniz.
               </p>
             </div>
           </div>
+        </div>
+
+        <div class="next-channel-bar">
+          <span>Sıradaki Bölüm: Dijital topluluk kavramının sosyolojik kökenleri</span>
+          <button class="next-btn" onclick="switchChannel('kavramsal-cerceve')">#kavramsal-cerceve →</button>
         </div>
       </section>
 
@@ -1125,7 +1365,7 @@
         <div class="channel-welcome">
           <div class="welcome-circle">#</div>
           <h1>#kavramsal-cerceve</h1>
-          <p>Dijital topluluk nedir? Geleneksel cemaat yapısından ağ toplumuna geçişin kuramsal temelleri.</p>
+          <p>Dijital topluluk nedir? Fiziksel cemaatten ağ toplumuna geçişin kuramsal ve sosyolojik temelleri.</p>
         </div>
 
         <div class="dc-message">
@@ -1137,10 +1377,10 @@
             </div>
             <div class="dc-body">
               <p>
-                Sosyolojide geleneksel topluluk (<em>cemaat</em>) kavramı uzun yıllar boyunca <strong>fiziksel yakınlık ve ortak coğrafya</strong> ile tanımlandı: aynı mahallede oturmak, aynı okulda okumak veya aynı iş yerinde çalışmak sosyal bağların temel koşuluydu.
+                Klasik sosyolojide Alman düşünür <strong>Ferdinand Tönnies</strong>, toplumsal örgütlenmeyi <em>Gemeinschaft</em> (cemaat) ve <em>Gesellschaft</em> (cemiyet) olarak ikiye ayırmıştır. Cemaat; yüz yüze samimiyete, ortak geçmişe ve aynı coğrafi mekâna dayanan organik bağları ifade ederken, modern kent yaşamının getirdiği cemiyet ise daha rasyonel, mesafeli ve çıkara dayalı ilişkileri tanımlar.
               </p>
               <p>
-                Yeni medya teknolojileri ise topluluk kavramını mekândan kopararak <strong>ortak ilgi alanları, paylaşılan değerler ve duygusal ihtiyaçlar</strong> etrafında yeniden inşa etti. Artık aynı sokakta yaşamadığımız ama aynı oyunu oynadığımız, aynı diziyi tartıştığımız veya aynı mizah dilini konuştuğumuz insanlarla çok daha yoğun bir aidiyet kurabiliyoruz.
+                Yeni medya teknolojileri bu klasik ikiliği kökten dönüştürmüştür. Günümüzde <strong>dijital topluluk</strong>; coğrafi sınırların ortadan kalktığı, bireylerin fiziksel yakınlık yerine <strong>ortak ilgi alanları, paylaşılan değerler, duygusal destek ihtiyacı ve ortak kültürel pratikler</strong> etrafında bir araya geldiği yeni nesil bir "cemaat" biçimidir.
               </p>
             </div>
           </div>
@@ -1156,9 +1396,13 @@
             </div>
             <div class="dc-body">
               <div class="dc-embed green">
-                <div class="embed-heading">Sanal Cemaat (Virtual Community) Kavramı</div>
+                <div class="embed-author">KURAMSAL TEMEL · SANAL CEMAATLER</div>
+                <div class="embed-heading">Howard Rheingold'un Tanımı</div>
                 <div class="embed-text">
                   “Sanal topluluklar, yeterli sayıda insanın kamusal tartışmaları insani duygularla yeterince uzun süre sürdürmesi sonucunda siber uzamda kişisel ilişkiler ağları oluşturmasıyla ortaya çıkan sosyal kümelenmelerdir.”
+                </div>
+                <div class="embed-example-box">
+                  <strong>Analitik Not:</strong> Rheingold bu tanımıyla internetin yalnızca soğuk bir bilgi aktarım aracı değil, insanların yas tuttuğu, kutlama yaptığı ve birbirine duygusal destek verdiği canlı bir toplumsal alan olduğunu ortaya koymuştur.
                 </div>
               </div>
             </div>
@@ -1171,18 +1415,26 @@
             <div class="dc-meta">
               <span class="dc-username scholar">Manuel Castells</span>
               <span class="bot-tag" style="background:#0ea5e9;">KURAMCI</span>
-              <span class="dc-timestamp">Ağ Toplumu</span>
+              <span class="dc-timestamp">Ağ Toplumunun Yükselişi</span>
             </div>
             <div class="dc-body">
               <p>
-                Castells'in <strong>"Ağ Bireyciliği" (Networked Individualism)</strong> yaklaşımına göre dijital ağlar insanları atomize edip yalnızlaştırmaz; aksine bireylere kendi ilgi düğümlerini seçerek birden fazla topluluğa eşzamanlı bağlanma özgürlüğü tanır.
+                Manuel Castells ve sosyolog Barry Wellman, dijital çağdaki toplumsallaşmayı <strong>"Ağ Bireyciliği" (Networked Individualism)</strong> kavramıyla açıklar. Bu yaklaşıma göre bireyler artık doğdukları tek bir mahalleye veya aile çevresine hapsolmaz; bunun yerine kendi ilgi ve kimlik düğümlerini seçerek aynı anda bir yazılım forumuna, bir kitap kulübüne ve bir oyun sunucusuna üye olabilen çok katmanlı sosyal ağlar kurar.
+              </p>
+              <p>
+                Ayrıca siyaset bilimci <strong>Benedict Anderson'ın "Hayali Cemaatler" (Imagined Communities)</strong> kavramı dijital toplulukları anlamak için kritik bir anahtar sunar: Tıpkı aynı gazeteyi okuyan milyonlarca vatandaşın birbirini hiç görmeden aynı ulusa ait hissetmesi gibi, aynı Discord sunucusunda veya aynı TikTok akımında buluşan yabancılar da paylaştıkları ortak semboller üzerinden güçlü bir "biz" bilinci inşa eder.
               </p>
             </div>
             <div class="dc-reactions">
-              <button class="reaction-chip active" onclick="toggleReaction(this)">🌐 <span>15</span></button>
-              <button class="reaction-chip" onclick="toggleReaction(this)">📖 <span>9</span></button>
+              <button class="reaction-chip active" onclick="toggleReaction(this)">🌐 <span>19</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">📖 <span>12</span></button>
             </div>
           </div>
+        </div>
+
+        <div class="next-channel-bar">
+          <span>Sıradaki Bölüm: Yabancıları birbirine yakınlaştıran psikolojik ve teknolojik dinamikler</span>
+          <button class="next-btn" onclick="switchChannel('bag-kurma-mekanizmalari')">#bag-kurma-mekanizmalari →</button>
         </div>
       </section>
 
@@ -1191,7 +1443,7 @@
         <div class="channel-welcome">
           <div class="welcome-circle">#</div>
           <h1>#bag-kurma-mekanizmalari</h1>
-          <p>Dijital arkadaşlıklar nasıl oluşur? Yabancıları birbirine yakınlaştıran psikolojik ve teknolojik dinamikler.</p>
+          <p>Dijital arkadaşlıklar nasıl oluşur? Hiç tanımadığımız insanlarla kısa sürede samimiyet kurmamızı sağlayan beş temel mekanizma.</p>
         </div>
 
         <div class="dc-message">
@@ -1203,38 +1455,54 @@
             </div>
             <div class="dc-body">
               <p>
-                Yüzünü hiç görmediğimiz biriyle birkaç gün içinde samimi bir bağ kurmamızı sağlayan dört temel mekanizma vardır:
+                Yüz yüze iletişimde iki yabancının birbirine güvenmesi aylar sürebilirken, dijital ortamlarda bu süreç çoğu zaman birkaç gün hatta birkaç saat içinde gerçekleşir. İletişim bilimleri ve siber-psikoloji literatürü bu hızlanmayı beş temel mekanizma ile açıklar:
               </p>
+
               <div class="dc-embed">
                 <div class="embed-heading">1. Çevrimiçi Ket Vurma Kalkması (Online Disinhibition Effect)</div>
                 <div class="embed-text">
-                  Psikolog John Suler'a göre takma ad (nickname) ve avatar kullanımı bireyi dış görünüş, yaş ve toplumsal önyargı baskısından kurtarır. İnsanlar yargılanma korkusu olmadan iç dünyalarını daha hızlı açar (<em>self-disclosure</em>), bu da yakınlığı hızlandırır.
+                  Psikolog <strong>John Suler (2004)</strong> tarafından kavramsallaştırılan bu etkiye göre, ekran arkasında ve takma ad (<em>nickname</em>) ile iletişim kuran bireyler günlük hayattaki toplumsal statü, dış görünüş ve yargılanma kaygısından sıyrılır. Suler bunu <em>"İyi Huylu Ket Vurma Kalkması" (Benign Disinhibition)</em> olarak tanımlar: insanlar yüz yüze en yakın arkadaşlarına bile anlatamadıkları kaygılarını, hayallerini veya yalnızlıklarını çevrimiçi ortamda hızla paylaşır (<em>self-disclosure</em>), bu da karşılıklı duygusal yakınlığı hızlandırır.
                 </div>
               </div>
+
               <div class="dc-embed">
-                <div class="embed-heading">2. Ortak Jargon, Mizah ve Sembolik Sınırlar</div>
+                <div class="embed-heading">2. Sosyal Nüfuz Kuramı (Soğan Modeli) ve Hızlı Katman Geçişi</div>
                 <div class="embed-text">
-                  Her dijital topluluk kendi iç dilini üretir: özel emojiler, meme şablonları ve grup içi şakalar. Bu kodları bilmek grup içi aidiyeti pekiştirirken "biz" ve "onlar" sınırını çizer.
+                  Altman ve Taylor'ın Sosyal Nüfuz Kuramı, ilişkilerin yüzeysel sohbet katmanından mahrem katmana doğru katman katman ilerlediğini savunur. Dijital topluluklarda ortak bir ilgi alanı (örneğin niş bir müzik türü veya sınav stresi) doğrudan "ortak payda" olarak hazır bulunduğundan, taraflar tanışma faslını atlayıp doğrudan derin ve anlamlı paylaşımlara geçer.
                 </div>
               </div>
+
               <div class="dc-embed">
-                <div class="embed-heading">3. Senkron ve Asenkron İletişimin Birleşimi</div>
+                <div class="embed-heading">3. Ortak Jargon, Mizah Kodları ve Sembolik Sınırlar</div>
                 <div class="embed-text">
-                  Eşzamanlı sesli sohbet ve ekran paylaşımı (senkron) ile forum/mesaj akışının (asenkron) bir arada bulunması, fiziksel "aynı odada bulunma" hissini dijital ortama taşır.
+                  Her dijital topluluk kendi iç dilini üretir: sunucuya özel emojiler, tekrar eden <em>meme</em> şablonları, kısaltmalar ve grup içi şakalar. Bu sembolik dili bilmek ve kullanmak üyeye "içeriden biri" olma statüsü kazandırırken, dışarıdakilerle grup arasında görünmez bir aidiyet sınırı çizer.
                 </div>
               </div>
+
               <div class="dc-embed">
-                <div class="embed-heading">4. "Uzun Kuyruk" (Long Tail) İlgi Alanları</div>
+                <div class="embed-heading">4. Senkron ve Asenkron İletişimin Hibrit Ritmi</div>
                 <div class="embed-text">
-                  Fiziksel mahallemizde asla bulamayacağımız kadar niş bir hobi veya müzik zevkine sahip insanlarla dijital ağlar sayesinde saniyeler içinde eşleşebiliriz.
+                  Dijital topluluklar yalnızca anlık mesajlaşmaya dayanmaz. Gün içinde atılan asenkron mesajlar ve paylaşılan içerikler, akşamları açılan senkron sesli sohbet odaları veya ortak yayın izleme (<em>Watch Party</em>) etkinlikleriyle birleştiğinde fiziksel "aynı odada birlikte vakit geçirme" (<em>co-presence</em>) duygusunu üretir.
+                </div>
+              </div>
+
+              <div class="dc-embed">
+                <div class="embed-heading">5. "Uzun Kuyruk" (Long Tail) İlgi Alanı Eşleşmesi</div>
+                <div class="embed-text">
+                  Chris Anderson'ın "Uzun Kuyruk" teorisine paralel olarak; yaşadığımız fiziksel mahallede veya sınıfta bulamayacağımız kadar özgün bir hobiye, nadir bir hastalığa ya da spesifik bir sanat zevkine sahip insanlarla dijital ağlar sayesinde saniyeler içinde eşleşebiliriz.
                 </div>
               </div>
             </div>
             <div class="dc-reactions">
-              <button class="reaction-chip active" onclick="toggleReaction(this)">🤝 <span>21</span></button>
-              <button class="reaction-chip" onclick="toggleReaction(this)">🎭 <span>11</span></button>
+              <button class="reaction-chip active" onclick="toggleReaction(this)">🤝 <span>23</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">🧠 <span>15</span></button>
             </div>
           </div>
+        </div>
+
+        <div class="next-channel-bar">
+          <span>Sıradaki Bölüm: Discord platformunda topluluk mimarisi ve somut vaka analizleri</span>
+          <button class="next-btn" onclick="switchChannel('discord-ornekleri')">#discord-ornekleri →</button>
         </div>
       </section>
 
@@ -1255,24 +1523,52 @@
             </div>
             <div class="dc-body">
               <p>
-                Sosyolog Ray Oldenburg, ev (birinci mekân) ve okul/iş yeri (ikinci mekân) dışında insanların gönüllü olarak sosyalleştiği mahalle kahvelerini <strong>"Üçüncü Mekân" (Third Place)</strong> olarak adlandırır. Günümüzde Discord sunucuları tam olarak bu işlevi üstlenmektedir.
+                Kent sosyoloğu <strong>Ray Oldenburg (1999)</strong>, bireyin evini "birinci mekân", okul veya iş yerini "ikinci mekân" olarak tanımlarken; insanların hiçbir zorunluluk olmadan, eşit şartlarda ve gönüllü olarak sosyalleştiği mahalle kahvelerini, kütüphaneleri ve parkları <strong>"Üçüncü Mekân" (Third Place)</strong> olarak adlandırır.
               </p>
               <p>
-                Discord'da insanlar yalnızca bir sorunu çözmek için değil, <strong>birlikte vakit geçirmek (hanging out)</strong> için bulunur. Örneğin <em>Study Together</em> (birlikte ders çalışma) sunucularında dünyanın farklı ülkelerinden binlerce öğrenci kameralarını veya mikrofonlarını sessize alıp aynı odada ders çalışarak kolektif bir motivasyon yaratır.
+                Modern kent yaşamında fiziksel üçüncü mekânların ticarileşmesi ve azalmasıyla birlikte <strong>Discord sunucuları</strong> günümüz gençliği ve dijital kültür kullanıcıları için yeni nesil birer "dijital üçüncü mekân" işlevi üstlenmiştir. Discord'u diğer sosyal ağlardan ayıran temel özellik, algoritmik bir akış yerine kullanıcıların bizzat inşa ettiği <strong>mimari oda düzeni</strong> ve sürekli açık duran <strong>sesli kanallardır</strong>.
               </p>
+
               <div class="dc-embed">
-                <div class="embed-author">SOMUT TOPLULUK ÖRNEKLERİ</div>
-                <div class="embed-heading">Oyun Klanları, Study Together ve Yazılım Sunucuları</div>
+                <div class="embed-author">VAKA ANALİZİ 1 · KÜRESEL AKADEMİK DAYANIŞMA</div>
+                <div class="embed-heading">Study Together (Birlikte Ders Çalışma) Sunucusu</div>
                 <div class="embed-text">
-                  Rol hiyerarşisi (Moderatör, Kıdemli Üye, Yeni Gelen), haftalık etkinlik kanalları ve ortak yayın izleme (Watch Party) pratikleri sayesinde hiç tanışmamış üyeler arasında kalıcı arkadaşlıklar kurulur.
+                  Dünyanın dört bir yanından yüz binlerce öğrencinin bulunduğu <em>Study Together</em> sunucusunda kullanıcılar mikrofonlarını kapatıp kameralarını açarak veya ekran paylaşarak 50/10 dakikalık Pomodoro seanslarında birlikte ders çalışır.
+                  <div class="embed-example-box">
+                    <strong>Sosyal Dinamik:</strong> Hiç tanışmayan insanlar aynı sanal masada sessizce çalışırken "yalnız değilim" hissiyle kolektif bir disiplin ve akran sorumluluğu (<em>body doubling</em>) geliştirir.
+                  </div>
+                </div>
+              </div>
+
+              <div class="dc-embed">
+                <div class="embed-author">VAKA ANALİZİ 2 · KOLEKTİF YARATICILIK VE ÜRETİM</div>
+                <div class="embed-heading">Midjourney ve Açık Kaynak Yazılım Toplulukları</div>
+                <div class="embed-text">
+                  15 milyonu aşkın üyesiyle dünyanın en büyük Discord topluluklarından biri olan <em>Midjourney</em> sunucusunda kullanıcılar ortak üretim odalarında (<em>newbies</em> kanalları) birbirlerinin yazdığı komutları (<em>prompt</em>) canlı olarak izler, geliştirir ve geri bildirim verir.
+                  <div class="embed-example-box">
+                    <strong>Sosyal Dinamik:</strong> Bireysel üretim yerini kolektif öğrenmeye bırakır; kıdemli üyeler yeni gelenlere gönüllü mentorluk yapar.
+                  </div>
+                </div>
+              </div>
+
+              <div class="dc-embed">
+                <div class="embed-author">VAKA ANALİZİ 3 · OYUN KLANLARI VE LONCA KÜLTÜRÜ</div>
+                <div class="embed-heading">Yüksek Koordinasyon Gerektiren E-Spor ve Rol Yapma Toplulukları</div>
+                <div class="embed-text">
+                  MMORPG baskın (<em>raid</em>) ekipleri veya taktiksel oyun klanlarında üyeler aylar boyunca aynı ses kanalında strateji kurar, kriz anlarında birbirine güvenir ve oyun dışı özel hayatlarını da paylaşmaya başlar. Rol etiketleri (Moderatör, Eğitmen, Üye) sunucu içi güven ve düzeni sağlar.
                 </div>
               </div>
             </div>
             <div class="dc-reactions">
-              <button class="reaction-chip active" onclick="toggleReaction(this)">🎙️ <span>17</span></button>
-              <button class="reaction-chip" onclick="toggleReaction(this)">🎮 <span>14</span></button>
+              <button class="reaction-chip active" onclick="toggleReaction(this)">🎙️ <span>20</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">🎮 <span>16</span></button>
             </div>
           </div>
+        </div>
+
+        <div class="next-channel-bar">
+          <span>Sıradaki Bölüm: Reddit'te konu merkezli alt-kültürler ve kolektif dayanışma</span>
+          <button class="next-btn" onclick="switchChannel('reddit-topluluklari')">#reddit-topluluklari →</button>
         </div>
       </section>
 
@@ -1281,7 +1577,7 @@
         <div class="channel-welcome">
           <div class="welcome-circle">#</div>
           <h1>#reddit-topluluklari</h1>
-          <p>Reddit ve ortak ilgi alanları: Kimliğin değil fikrin ve kolektif dayanışmanın öne çıktığı alt-kültürler.</p>
+          <p>Reddit ve ortak ilgi alanları: Kimliğin değil fikrin, empatinin ve kolektif hafızanın öne çıktığı alt-kültürler.</p>
         </div>
 
         <div class="dc-message">
@@ -1293,24 +1589,49 @@
             </div>
             <div class="dc-body">
               <p>
-                Instagram veya TikTok'un aksine Reddit'te takipçi sayısı, dış görünüş veya gerçek kimlik önemsizdir. Etkileşim tamamen <strong>subreddit</strong> adı verilen konu başlıkları etrafında döner.
+                Instagram veya X (Twitter) gibi platformlar bireysel profili, takipçi sayısını ve kişisel markayı merkeze alırken; <strong>Reddit</strong> tamamen <strong>konu başlıkları (subreddit)</strong> etrafında örgütlenen anonim bir forum ekosistemidir. Reddit'te kimin konuştuğundan ziyade <strong>ne söylendiği</strong> önemlidir.
               </p>
               <p>
-                <em>r/Turkey</em>, <em>r/learnprogramming</em> veya psikolojik destek sunan <em>r/CasualConversation</em> gibi topluluklarda kullanıcılar gerçek adını dahi bilmedikleri insanlara uzun rehberler yazar, kariyer tavsiyesi verir ve zor zamanlarda empati gösterir.
+                <strong>Upvote / Downvote (yukarı/aşağı oylama)</strong> mekanizması, topluluk normlarına uygun, yapıcı, mizahi veya bilgilendirici yorumları en üste taşırken toksik içerikleri aşağı iter. Bu demokratik filtreleme, birbirini hiç tanımayan milyonlarca kullanıcı arasında yüksek bir bilgi ve dayanışma güveni üretir.
               </p>
+
               <div class="dc-embed reddit">
-                <div class="embed-author">REDDİT MİMARİSİ</div>
-                <div class="embed-heading">Upvote / Downvote Sistemi ve Kolektif Güven</div>
+                <div class="embed-author">VAKA ANALİZİ 1 · EMPATİ EKONOMİSİ VE DUYGUSAL DESTEK</div>
+                <div class="embed-heading">r/CasualConversation ve r/MomForAMinute</div>
                 <div class="embed-text">
-                  Topluluk kurallarına uygun, yapıcı ve samimi yorumlar diğer üyelerin oylarıyla en üste taşınır. Bu mekanizma, yabancılar arasında görünmez bir güven ve liyakat kültürü inşa eder.
+                  <em>r/MomForAMinute</em> topluluğunda, hayatında anne figürü bulunmayan veya ailesine açamadığı bir başarısını/üzüntüsünü paylaşmak isteyen gençler gönderi paylaşır; topluluktaki gönüllü üyeler ise onlara şefkatli ve destekleyici "anne" yanıtları yazar.
+                  <div class="embed-example-box">
+                    <strong>Analitik Çıkarım:</strong> Gerçek isimlerin ve yüzlerin tamamen gizli olduğu bir ortamda dahi insanlar arasında son derece derin bir şefkat ve duygusal dayanışma bağı kurulabilmektedir.
+                  </div>
+                </div>
+              </div>
+
+              <div class="dc-embed reddit">
+                <div class="embed-author">VAKA ANALİZİ 2 · KİTLESEL KOORDİNASYON DENEYİ</div>
+                <div class="embed-heading">r/Place: Milyonlarca Yabancının Ortak Tuvali</div>
+                <div class="embed-text">
+                  Reddit'in belirli dönemlerde açtığı <em>r/Place</em> etkinliğinde her kullanıcı 5 dakikada bir yalnızca tek bir piksel yerleştirebilir. Tek başına anlamlı bir görsel çizmek imkânsız olduğu için farklı ülke ve hobi subreddit'leri kendi aralarında diplomasi yürütür, ittifaklar kurar ve ortak sanat eserlerini korur.
+                </div>
+              </div>
+
+              <div class="dc-embed reddit">
+                <div class="embed-author">VAKA ANALİZİ 3 · YEREL VE MESLEKİ AKRAN REHBERLİĞİ</div>
+                <div class="embed-heading">r/Turkey ve r/learnprogramming</div>
+                <div class="embed-text">
+                  Üniversite tercih dönemindeki öğrencilere bölüm tavsiyesi veren mezunlardan, yazılım öğrenmeye çalışan bir gencin kodundaki hatayı ücretsiz düzelten kıdemli geliştiricilere kadar gönüllü bilgi paylaşımı topluluk içi aidiyeti besler.
                 </div>
               </div>
             </div>
             <div class="dc-reactions">
-              <button class="reaction-chip active" onclick="toggleReaction(this)">⬆️ <span>24</span></button>
-              <button class="reaction-chip" onclick="toggleReaction(this)">💬 <span>10</span></button>
+              <button class="reaction-chip active" onclick="toggleReaction(this)">⬆️ <span>26</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">💬 <span>14</span></button>
             </div>
           </div>
+        </div>
+
+        <div class="next-channel-bar">
+          <span>Sıradaki Bölüm: TikTok algoritmasının kurduğu görünmez mikro-topluluklar</span>
+          <button class="next-btn" onclick="switchChannel('tiktok-algoritma')">#tiktok-algoritma →</button>
         </div>
       </section>
 
@@ -1319,7 +1640,7 @@
         <div class="channel-welcome">
           <div class="welcome-circle">#</div>
           <h1>#tiktok-algoritma</h1>
-          <p>Dijital toplulukların oluşumunda algoritmalar: "For You" akışının yarattığı görünmez mikro-cemaatler.</p>
+          <p>Dijital toplulukların oluşumunda algoritmalar: "Takip Grafiği"nden "İlgi Grafiği"ne geçiş ve mikro-cemaatler.</p>
         </div>
 
         <div class="dc-message">
@@ -1331,24 +1652,41 @@
             </div>
             <div class="dc-body">
               <p>
-                Eski nesil platformlarda bir topluluğa girmek için bilinçli olarak "üye ol" butonuna basmak gerekirdi. TikTok'ta ise toplulukları bizzat <strong>öneri algoritması</strong> kurar.
+                Geleneksel sosyal ağlarda (Facebook veya erken dönem Instagram) bir topluluğa dahil olmak için bilinçli bir eylemle "arkadaş eklemek" veya "gruba katılmak" gerekirdi. TikTok ise <strong>"Takip Grafiği" (Social Graph)</strong> yerine <strong>"İlgi Grafiği" (Interest Graph)</strong> mimarisini merkeze alarak topluluk kurma biçimini kökten değiştirmiştir.
               </p>
               <p>
-                Kullanıcının videoda bekleme süresi (<em>watch time</em>), beğeni ve yorum davranışları analiz edilerek benzer duyarlılıklara sahip milyonlarca yabancı aynı içerik havuzunda buluşturulur. <strong>#BookTok</strong> (kitap okurları), <strong>#FilmTok</strong> veya belirli bir mizah akımının takipçileri bu şekilde kendiliğinden oluşur.
+                TikTok'un <em>For You (Sizin İçin)</em> algoritması; kullanıcının videoda bekleme süresini (<em>watch time</em>), tekrar izleme oranını, yorumlardaki etkileşimini ve ses tercihlerini milisaniyeler içinde analiz ederek aynı duygusal frekanstaki milyonlarca yabancıyı aynı içerik havuzunda buluşturur. Kullanıcı hiçbir gruba üye olmadan kendini bir topluluğun ortasında bulur.
               </p>
+
               <div class="dc-embed tiktok">
-                <div class="embed-author">ALGORİTMİK EŞLEŞME</div>
-                <div class="embed-heading">Duet, Stitch ve Ortak Ses Üzerinden Kolektif Üretim</div>
+                <div class="embed-author">VAKA ANALİZİ 1 · KÜLTÜREL VE EKONOMİK GÜÇ</div>
+                <div class="embed-heading">#BookTok: Algoritmanın Yarattığı Küresel Okur Cemaati</div>
                 <div class="embed-text">
-                  Bir kullanıcının başlattığı video akımına dünyanın öbür ucundaki başka bir yabancının "Duet" ile eklemlenmesi, takipçi-takip edilen ilişkisi olmadan anlık bir kültürel ortaklık yaratır.
+                  Okurların bir romanı bitirdikten sonraki gerçek gözyaşlarını veya heyecanlarını paylaştığı kısa videolar, algoritmanın duygu odaklı dağıtımı sayesinde küresel bir okur topluluğu yaratmıştır. #BookTok, yıllar önce yayımlanmış kitapları bile yeniden çok satanlar listesinin zirvesine taşıyarak yayıncılık endüstrisini dönüştürmüştür.
+                </div>
+              </div>
+
+              <div class="dc-embed tiktok">
+                <div class="embed-author">VAKA ANALİZİ 2 · ORTAK SES VE DUET / STITCH KÜLTÜRÜ</div>
+                <div class="embed-heading">Asenkron Kolektif Hikâye Anlatıcılığı</div>
+                <div class="embed-text">
+                  Bir kullanıcının tek başına başlattığı bir melodiye veya soruya, dünyanın öbür ucundaki başka bir yabancının <em>Duet</em> ya da <em>Stitch</em> özelliğiyle eklemlenmesi; takipçi-takip edilen hiyerarşisi olmadan anlık bir kolektif performans ve "biz de aynı şeyi yaşıyoruz" dayanışması yaratır.
+                  <div class="embed-example-box">
+                    <strong>Yorum Bölümü Sosyolojisi:</strong> TikTok videolarının altında en çok beğeni alan yorumlar genellikle <em>"Algoritma beni doğru insanlarla buluşturdu"</em> veya <em>"Bu videonun yorumları güvenli alan"</em> ifadeleridir; bu da algoritmik topluluk bilincinin doğrudan göstergesidir.
+                  </div>
                 </div>
               </div>
             </div>
             <div class="dc-reactions">
-              <button class="reaction-chip active" onclick="toggleReaction(this)">🧠 <span>19</span></button>
-              <button class="reaction-chip" onclick="toggleReaction(this)">🎵 <span>13</span></button>
+              <button class="reaction-chip active" onclick="toggleReaction(this)">🧠 <span>21</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">🎵 <span>15</span></button>
             </div>
           </div>
+        </div>
+
+        <div class="next-channel-bar">
+          <span>Sıradaki Bölüm: Dijital toplulukların birey ve toplum üzerindeki olumlu etkileri</span>
+          <button class="next-btn" onclick="switchChannel('olumlu-etkiler')">#olumlu-etkiler →</button>
         </div>
       </section>
 
@@ -1357,7 +1695,7 @@
         <div class="channel-welcome">
           <div class="welcome-circle">#</div>
           <h1>#olumlu-etkiler</h1>
-          <p>Dijital toplulukların birey ve toplum açısından sunduğu faydalar ve güçlendirici yönler.</p>
+          <p>Dijital toplulukların faydaları: Kapsayıcılık, demokratik akran öğrenmesi ve kriz anlarında toplumsal dayanışma.</p>
         </div>
 
         <div class="dc-message">
@@ -1368,29 +1706,58 @@
               <span class="dc-timestamp">Bugün saat 21:26</span>
             </div>
             <div class="dc-body">
+              <p>
+                Dijital toplulukların bireysel psikolojiden kamusal alana kadar uzanan beş temel yapıcı ve güçlendirici etkisi bulunmaktadır:
+              </p>
+
               <div class="dc-embed green">
-                <div class="embed-heading">1. Yalnızlıkla Mücadele ve Kapsayıcılık</div>
+                <div class="embed-heading">1. Yalnızlıkla Mücadele, Kapsayıcılık ve Sosyal Sermaye</div>
                 <div class="embed-text">
-                  Küçük şehirlerde yaşayan, fiziksel engeli bulunan veya sosyal kaygı nedeniyle yüz yüze iletişimde zorlanan bireyler için güvenli sosyalleşme ve kabul görme alanları sunar.
+                  Coğrafi olarak izole bölgelerde yaşayan, fiziksel engeli bulunan veya sosyal kaygı nedeniyle yüz yüze ortamlarda kendini ifade etmekte zorlanan bireyler için dijital topluluklar yüksek bir "köprü kurucu sosyal sermaye" (<em>bridging social capital</em>) sunar. Birey ilk kez yargılanmadan kabul gördüğü bir çevreye dahil olur.
                 </div>
               </div>
+
               <div class="dc-embed green">
-                <div class="embed-heading">2. Akran Öğrenmesi (Peer-to-Peer Learning)</div>
+                <div class="embed-heading">2. Kriz ve Afet Anlarında Hızlı Sivil Dayanışma Ağları</div>
                 <div class="embed-text">
-                  Yabancı dil pratiğinden kodlamaya, müzik prodüksiyonundan akademik sınav hazırlığına kadar insanlar gönüllü bilgi paylaşımıyla birbirini geliştirir.
+                  Doğal afetler ve toplumsal krizlerde dijital topluluklar resmi kurumlardan bile hızlı organize olabilmektedir.
+                  <div class="embed-example-box">
+                    <strong>Somut Örnek:</strong> 6 Şubat 2023 Kahramanmaraş depremleri sırasında Discord, Reddit ve X üzerindeki gönüllü yazılım ve öğrenci toplulukları saatler içinde açık kaynaklı yardım haritaları, enkaz ihbar doğrulama sistemleri ve lojistik koordinasyon odaları kurarak binlerce insanın hayatına dokunmuştur.
+                  </div>
                 </div>
               </div>
+
               <div class="dc-embed green">
-                <div class="embed-heading">3. Kriz Anlarında Hızlı Toplumsal Dayanışma</div>
+                <div class="embed-heading">3. Yatay ve Demokratik Akran Öğrenmesi (Peer-to-Peer Learning)</div>
                 <div class="embed-text">
-                  Afet ve acil durumlarda dijital topluluklar saniyeler içinde organize olarak bilgi doğrulama, yardım koordinasyonu ve psikolojik destek ağlarına dönüşebilmektedir.
+                  Geleneksel eğitimdeki hiyerarşik öğretmen-öğrenci ilişkisinin aksine dijital topluluklarda bilgi yatay olarak paylaşılır. İngilizce konuşma pratiği sunucuları, ücretsiz kodlama bootcampleri veya müzik prodüksiyonu kanalları fırsat eşitliğini artırır.
+                </div>
+              </div>
+
+              <div class="dc-embed green">
+                <div class="embed-heading">4. Niş Kimliklerin ve Deneyimlerin Görünürlüğü</div>
+                <div class="embed-text">
+                  Nadir görülen sağlık sorunlarıyla mücadele eden hastalar veya sıra dışı meslek/hobi alanlarına yönelen gençler, kendi deneyimlerini paylaşan akranlarıyla buluşarak damgalanma (<em>stigma</em>) duygusunu aşar.
+                </div>
+              </div>
+
+              <div class="dc-embed green">
+                <div class="embed-heading">5. Kültürlerarası Diyalog ve Küresel Empati</div>
+                <div class="embed-text">
+                  Farklı kıtalardan ve kültürlerden insanların aynı sunucuda veya forumda günlük hayatlarını paylaşması, medyanın ürettiği önyargıları kırarak doğrudan insani temas ve kültürlerarası empati geliştirir.
                 </div>
               </div>
             </div>
             <div class="dc-reactions">
-              <button class="reaction-chip active" onclick="toggleReaction(this)">💚 <span>22</span></button>
+              <button class="reaction-chip active" onclick="toggleReaction(this)">💚 <span>25</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">🌍 <span>14</span></button>
             </div>
           </div>
+        </div>
+
+        <div class="next-channel-bar">
+          <span>Sıradaki Bölüm: Dijital toplulukların taşıdığı riskler, yankı odaları ve eleştirel sorunlar</span>
+          <button class="next-btn" onclick="switchChannel('olumsuz-etkiler')">#olumsuz-etkiler →</button>
         </div>
       </section>
 
@@ -1399,7 +1766,7 @@
         <div class="channel-welcome">
           <div class="welcome-circle">#</div>
           <h1>#olumsuz-etkiler</h1>
-          <p>Riskler ve sorunlar: Yankı odaları, parasosyal bağlar ve dijital kırılganlıklar.</p>
+          <p>Riskler ve sorunlar: Yankı odaları, parasosyal ilişkiler, toksik anonimlik ve dijital kırılganlıklar.</p>
         </div>
 
         <div class="dc-message">
@@ -1410,29 +1777,55 @@
               <span class="dc-timestamp">Bugün saat 21:30</span>
             </div>
             <div class="dc-body">
+              <p>
+                Dijital topluluklar güçlü bir aidiyet sunsa da eleştirel yeni medya çalışmaları bu yapıların barındırdığı beş temel yapısal ve psikolojik riske dikkat çekmektedir:
+              </p>
+
               <div class="dc-embed red">
-                <div class="embed-heading">1. Yankı Odaları (Echo Chambers) ve Kutuplaşma</div>
+                <div class="embed-heading">1. Yankı Odaları (Echo Chambers) ve İdeolojik Kutuplaşma</div>
                 <div class="embed-text">
-                  Algoritmalar bizi yalnızca kendi gibi düşünen insanlarla bir araya getirdiğinde farklı görüşlere tahammülsüzlük artar ve topluluklar dışa kapalı ideolojik fanuslara dönüşebilir.
+                  Eli Pariser'in <em>Filtre Balonu (Filter Bubble)</em> kavramıyla açıkladığı üzere, algoritmalar kullanıcıyı sürekli kendi inançlarını onaylayan insanlarla eşleştirdiğinde farklı fikirlere tahammül azalır. Topluluklar dış dünyaya kapalı, radikal ve kutuplaşmış fanuslara dönüşebilir.
                 </div>
               </div>
+
               <div class="dc-embed yellow">
-                <div class="embed-heading">2. Parasosyal İlişkiler ve Tek Taraflı Bağlılık</div>
+                <div class="embed-heading">2. Parasosyal İlişkiler ve Tek Taraflı Bağlılık Yanılsaması</div>
                 <div class="embed-text">
-                  Özellikle yayıncı ve fenomen topluluklarında izleyici, kendisinden haberi dahi olmayan bir içerik üreticisiyle karşılıklı bir dostluk kurduğu yanılsamasına kapılabilir.
+                  Horton ve Wohl tarafından tanımlanan <strong>parasosyal etkileşim</strong>, Twitch, YouTube ve TikTok topluluklarında zirveye ulaşmıştır. İzleyici, her gün saatlerce izlediği yayıncıyla gerçek bir dostluk kurduğunu hisseder; oysa bu bağ tamamen tek taraflıdır ve çoğu zaman abonelik/bağış ekonomisiyle ticarileştirilir.
                 </div>
               </div>
+
               <div class="dc-embed red">
-                <div class="embed-heading">3. Siber Zorbalık ve İlişkisel Geçicilik (Ghosting)</div>
+                <div class="embed-heading">3. Toksik Disinhibisyon, Siber Zorbalık ve Linç Kültürü</div>
                 <div class="embed-text">
-                  Anonimlik bazen empatiyi artırırken bazen de sorumluluk hissini yok ederek toksik davranışlara ve tek bir tıklamayla biten kırılgan arkadaşlıklara yol açabilmektedir.
+                  John Suler'ın işaret ettiği karanlık yüzde; anonimlik ve yüz yüze göz temasının yokluğu empatiyi köreltebilir. Sürü psikolojisiyle hareket eden dijital kalabalıklar, en ufak bir fikir ayrılığında bireyleri hedef alan yıkıcı linç kampanyalarına (<em>cancel culture</em>) ve siber zorbalığa yönelebilmektedir.
+                </div>
+              </div>
+
+              <div class="dc-embed yellow">
+                <div class="embed-heading">4. İlişkisel Geçicilik (Liquid Ties) ve Ghosting</div>
+                <div class="embed-text">
+                  Sosyolog Zygmunt Bauman'ın <em>"Akışkan Modernite"</em> yaklaşımına paralel olarak, dijital ortamda kurulan bağlar son derece kolay kurulabildiği gibi tek bir "engelle" veya "sunucudan ayrıl" tıklamasıyla saniyeler içinde sonlandırılabilir. Bu durum ilişkisel güvensizlik yaratır.
+                </div>
+              </div>
+
+              <div class="dc-embed red">
+                <div class="embed-heading">5. Yüz Yüze İletişim Becerilerinin Aşınması ve Gerçeklikten Kopuş</div>
+                <div class="embed-text">
+                  Dijital toplulukların sunduğu konforlu ve kontrollü sosyalleşme, özellikle genç bireylerin fiziksel dünyadaki belirsizlik ve çatışma çözme pratiklerinden kaçınmasına yol açarak gerçek hayattan kopuk dijital izolasyon döngülerini besleyebilir.
                 </div>
               </div>
             </div>
             <div class="dc-reactions">
-              <button class="reaction-chip active" onclick="toggleReaction(this)">⚠️ <span>16</span></button>
+              <button class="reaction-chip active" onclick="toggleReaction(this)">⚠️ <span>19</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">🔍 <span>13</span></button>
             </div>
           </div>
+        </div>
+
+        <div class="next-channel-bar">
+          <span>Sıradaki Bölüm: Kendi yorumlarımız, eleştirel sentezimiz ve platform karşılaştırma tablosu</span>
+          <button class="next-btn" onclick="switchChannel('analiz-ve-tartisma')">#analiz-ve-tartisma →</button>
         </div>
       </section>
 
@@ -1441,7 +1834,7 @@
         <div class="channel-welcome">
           <div class="welcome-circle">#</div>
           <h1>#analiz-ve-tartisma</h1>
-          <p>Kendi yorumlarımız ve eleştirel değerlendirme: Yeni medya çağında gerçeklik ve sanallık.</p>
+          <p>Kendi yorumlarımız ve eleştirel değerlendirme: Yeni medya çağında gerçeklik, sanallık ve platform karşılaştırması.</p>
         </div>
 
         <div class="dc-message">
@@ -1449,12 +1842,12 @@
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username gorkem">Görkem Çınar</span>
-              <span class="bot-tag">ELEŞTİREL YORUM</span>
+              <span class="bot-tag">ELEŞTİREL DEĞERLENDİRME</span>
               <span class="dc-timestamp">Bugün saat 21:34</span>
             </div>
             <div class="dc-body">
               <p>
-                Geleneksel medya eleştirileri dijital arkadaşlıkları çoğu zaman "yüz yüze iletişimin zayıf bir kopyası" olarak küçümseme eğilimindedir. Oysa günlük dijital pratiklerimize baktığımızda, çevrimiçi toplulukların fiziksel ilişkilerin yerini almaktan ziyade <strong>hibrit ve tamamlayıcı bir sosyallik</strong> ürettiğini görüyoruz. Hiç yüzünü görmediğimiz biriyle gece yarısı aynı oyun stratejisini kurmak veya aynı mizah kalıbına gülmek, modern kent hayatının bireyselleştirdiği insan için son derece gerçek bir aidiyet duygusu yaratmaktadır.
+                <strong>1. "Sanal" Olan "Sahte" Demek Değildir:</strong> Geleneksel medya eleştirileri uzun yıllar boyunca dijital arkadaşlıkları "gerçek ilişkilerin yapay bir ikamesi" olarak küçümseme eğiliminde olmuştur. Oysa yaptığımız bu inceleme gösteriyor ki dijital topluluklarda üretilen dayanışma, mizah ve duygusal destek son derece gerçektir. Hiç yüzünü görmediğimiz bir insanla gece yarısı aynı oyun stratejisini kurmak, aynı sınava hazırlanmak veya bir afet anında yardım organize etmek; modern kent hayatının bireyselleştirdiği ve yalnızlaştırdığı insan için hayati bir <strong>hibrit sosyallik</strong> alanı açmaktadır.
               </p>
             </div>
           </div>
@@ -1465,19 +1858,67 @@
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username yagmur">Yağmur Demir</span>
-              <span class="bot-tag">ELEŞTİREL YORUM</span>
+              <span class="bot-tag">ELEŞTİREL DEĞERLENDİRME</span>
               <span class="dc-timestamp">Bugün saat 21:36</span>
             </div>
             <div class="dc-body">
               <p>
-                Ancak bu dijital yakınlığın sürdürülebilir olması için <strong>eleştirel medya okuryazarlığı</strong> şarttır. Algoritmaların bize sunduğu konforlu yankı odalarına hapsolmadan, anonimliğin verdiği özgürlüğü etik sorumlulukla dengeleyebildiğimiz sürece dijital topluluklar insan ilişkilerini zenginleştiren güçlü bir kamusal alan olmaya devam edecektir.
+                <strong>2. Platform Mimarisi İlişkinin Niteliğini Belirler:</strong> İncelediğimiz üç platform (Discord, Reddit ve TikTok) aynı soruya farklı mimari çözümler sunmaktadır. Discord <em>samimi ve senkron oda kültürüyle</em> derin dostluklara zemin hazırlarken; Reddit <em>anonim ve liyakat odaklı yapısıyla</em> kolektif bilgi ve empati üretmekte, TikTok ise <em>algoritmik eşleştirmeyle</em> kitleleri anlık kültürel ortaklıklarda buluşturmaktadır. Ancak bu toplulukların yankı odalarına veya ticarileşmiş parasosyal tuzaklara dönüşmemesi için bireylerin <strong>eleştirel dijital okuryazarlık</strong> bilincine sahip olması ve dijital bağları mümkün olduğunca yüz yüze temasla desteklemesi gerekmektedir.
               </p>
+
+              <div class="dc-embed purple">
+                <div class="embed-author">KARŞILAŞTIRMALI SENTEZ MATRİSİ</div>
+                <div class="embed-heading">Discord · Reddit · TikTok Topluluk Dinamikleri</div>
+                <div class="dc-table-wrap">
+                  <table class="dc-table">
+                    <thead>
+                      <tr>
+                        <th>Boyut</th>
+                        <th>Discord</th>
+                        <th>Reddit</th>
+                        <th>TikTok</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Temel Örgütlenme</strong></td>
+                        <td>Davetli sunucular ve ses/metin odaları</td>
+                        <td>Konu odaklı açık forumlar (Subreddit)</td>
+                        <td>Algoritmik <em>For You</em> akışı ve hashtagler</td>
+                      </tr>
+                      <tr>
+                        <td><strong>İletişim Ritmi</strong></td>
+                        <td>Yüksek senkron (sesli sohbet) + anlık mesaj</td>
+                        <td>Asenkron, uzun ve tartışmacı metinler</td>
+                        <td>Kısa video + <em>Duet/Stitch</em> ve yorumlar</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Bağ Kurma Zemini</strong></td>
+                        <td>Birlikte vakit geçirme (Üçüncü Mekân)</td>
+                        <td>Ortak fikir, sorun çözme ve anonim empati</td>
+                        <td>Duygusal rezonans ve ortak mizah/akım</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Başlıca Risk</strong></td>
+                        <td>İçe kapanık grup dinamikleri ve dışlanma</td>
+                        <td>Sert alt-kültür normları ve kutuplaşma</td>
+                        <td>Yankı odaları ve parasosyal bağımlılık</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
             <div class="dc-reactions">
-              <button class="reaction-chip active" onclick="toggleReaction(this)">💡 <span>27</span></button>
-              <button class="reaction-chip" onclick="toggleReaction(this)">👏 <span>19</span></button>
+              <button class="reaction-chip active" onclick="toggleReaction(this)">💡 <span>31</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">👏 <span>22</span></button>
             </div>
           </div>
+        </div>
+
+        <div class="next-channel-bar">
+          <span>Sıradaki Bölüm: Çalışmada yararlanılan akademik kaynaklar (APA 7)</span>
+          <button class="next-btn" onclick="switchChannel('kaynakca')">#kaynakca →</button>
         </div>
       </section>
 
@@ -1486,7 +1927,7 @@
         <div class="channel-welcome">
           <div class="welcome-circle">#</div>
           <h1>#kaynakca</h1>
-          <p>Yararlanılan akademik kaynaklar ve kuramsal referans listesi.</p>
+          <p>Yararlanılan akademik kaynaklar ve kuramsal referans listesi (APA 7 Formatı).</p>
         </div>
 
         <div class="dc-message">
@@ -1494,20 +1935,29 @@
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username">Görkem Çınar &amp; Yağmur Demir</span>
-              <span class="bot-tag">KAYNAKÇA</span>
+              <span class="bot-tag">APA 7 KAYNAKÇA</span>
               <span class="dc-timestamp">MMT0048 Yeni Medya</span>
             </div>
             <div class="dc-body">
-              <div class="dc-embed">
+              <div class="dc-embed" id="bibliographyBox">
                 <div class="embed-heading">Akademik Referanslar</div>
                 <div class="embed-text">
+                  <p>• Altman, I., &amp; Taylor, D. A. (1973). <em>Social Penetration: The Development of Interpersonal Relationships</em>. Holt, Rinehart &amp; Winston.</p>
+                  <p>• Anderson, B. (2006). <em>Imagined Communities: Reflections on the Origin and Spread of Nationalism</em>. Verso.</p>
                   <p>• Anderson, C. (2006). <em>The Long Tail: Why the Future of Business is Selling Less of More</em>. Hyperion.</p>
+                  <p>• Bauman, Z. (2000). <em>Liquid Modernity</em>. Polity Press.</p>
                   <p>• Baym, N. K. (2015). <em>Personal Connections in the Digital Age</em> (2nd ed.). Polity Press.</p>
                   <p>• Castells, M. (2008). <em>Ağ Toplumunun Yükselişi</em> (Çev. E. Kılıç). İstanbul Bilgi Üniversitesi Yayınları.</p>
+                  <p>• Horton, D., &amp; Wohl, R. R. (1956). Mass communication and para-social interaction: Observations on intimacy at a distance. <em>Psychiatry</em>, 19(3), 215–229.</p>
                   <p>• Oldenburg, R. (1999). <em>The Great Good Place: Cafes, Coffee Shops, Bookstores, Bars, Hair Salons, and Other Hangouts at the Heart of a Community</em>. Marlowe &amp; Company.</p>
+                  <p>• Pariser, E. (2011). <em>The Filter Bubble: What the Internet Is Hiding from You</em>. Penguin Press.</p>
                   <p>• Rheingold, H. (1993). <em>The Virtual Community: Homesteading on the Electronic Frontier</em>. Addison-Wesley.</p>
                   <p>• Suler, J. (2004). The Online Disinhibition Effect. <em>CyberPsychology &amp; Behavior</em>, 7(3), 321–326.</p>
+                  <p>• Tönnies, F. (2001). <em>Community and Civil Society</em> (J. Harris, Ed.). Cambridge University Press.</p>
                 </div>
+              </div>
+              <div style="margin-top:10px;">
+                <button class="next-btn" id="copyBibBtn" onclick="copyBibliography()">📋 Kaynakçayı Kopyala</button>
               </div>
             </div>
           </div>
@@ -1578,7 +2028,7 @@
       </div>
       <div class="member-info">
         <div class="member-name" style="color:#fbbf24;">Ray Oldenburg</div>
-        <div class="member-activity">Üçüncü Mekân</div>
+        <div class="member-activity">Üçüncü Mekân (1999)</div>
       </div>
     </div>
     <div class="member-row" onclick="switchChannel('bag-kurma-mekanizmalari')">
@@ -1592,21 +2042,22 @@
       </div>
     </div>
 
-    <div class="members-role-title">ÇEVRİMDIŞI — 1</div>
-    <div class="member-row offline-member" onclick="toggleDevPopup()" title="Sistem kaydını görüntüle">
-      <div class="member-ava" style="background:#111214; border:1px solid #34d399; color:#34d399; font-family:'JetBrains Mono', monospace; font-size:0.72rem;">
-        &lt;/&gt;
-        <span class="dot-offline"></span>
+    <div class="members-role-title">ALTYAPI SPONSORU — 1</div>
+    <div class="member-row" onclick="toggleSponsorPopup()" title="Site Altyapı & Domain Sponsoru">
+      <div class="member-ava" style="background:#747f8d; color:#ffffff;">
+        <svg viewBox="0 0 127.14 96.36" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+        </svg>
+        <span class="dot-sponsor"></span>
       </div>
       <div class="member-info">
-        <div class="member-name">Arda Demircioğlu <span class="dev-tag">DEV</span></div>
-        <div class="member-activity" style="font-family:'JetBrains Mono', monospace; font-size:0.68rem;">Root Architect // Görünmez</div>
+        <div class="member-name" style="color:#f2f3f5;">teo <span class="sponsor-badge">SPONSOR</span></div>
+        <div class="member-activity">teocore.studio · Altyapı</div>
       </div>
     </div>
-    <div class="dev-popup" id="devPopup">
-      &gt; SYS_NODE: 0xAD_ROOT<br>
-      &gt; LAYER: Web UI &amp; Server Architecture<br>
-      &gt; STATUS: Offline / Ghost Mode
+    <div class="sponsor-popup" id="sponsorPopup">
+      <strong style="color:#f0b232;">⚡ Resmi Altyapı Sponsoru</strong><br>
+      Bu etkileşimli sunucu arayüzünün alan adı ve barındırma altyapısı <strong>teo</strong> (<code>teocore.studio</code>) tarafından desteklenmektedir.
     </div>
   </aside>
 
@@ -1649,15 +2100,28 @@
 
     const channelTopics = {
       'hos-geldiniz': 'Projenin tanıtımı — Dijital topluluklar ve aidiyet üzerine yeni medya incelemesi',
-      'kavramsal-cerceve': 'Dijital topluluk nedir? Fiziksel mekândan ortak ilgi alanlarına geçiş',
-      'bag-kurma-mekanizmalari': 'Dijital arkadaşlıklar nasıl oluşur? Anonimlik, ortak jargon ve senkron iletişim',
-      'discord-ornekleri': 'Discord üzerinden topluluk örnekleri ve "Üçüncü Mekân" (Third Place) kültürü',
-      'reddit-topluluklari': 'Reddit ve ortak ilgi alanları: Konu merkezli kolektif dayanışma',
-      'tiktok-algoritma': 'Dijital toplulukların oluşumunda algoritmalar ve "For You" akışı',
-      'olumlu-etkiler': 'Dijital toplulukların faydaları: Kapsayıcılık, akran öğrenmesi ve dayanışma',
-      'olumsuz-etkiler': 'Riskler ve sorunlar: Yankı odaları, parasosyal bağlar ve siber zorbalık',
-      'analiz-ve-tartisma': 'Kendi yorumlarımız ve eleştirel değerlendirme',
-      'kaynakca': 'Yararlanılan akademik kaynaklar ve referans listesi'
+      'kavramsal-cerceve': 'Dijital topluluk nedir? Fiziksel cemaatten ağ toplumuna geçişin kuramsal temelleri',
+      'bag-kurma-mekanizmalari': 'Dijital arkadaşlıklar nasıl oluşur? Ket vurma kalkması, jargon ve yakınlık dinamikleri',
+      'discord-ornekleri': 'Discord üzerinden topluluk örnekleri: Üçüncü Mekân, Study Together & Midjourney',
+      'reddit-topluluklari': 'Reddit ve ortak ilgi alanları: Konu merkezli alt-kültürler ve r/Place dayanışması',
+      'tiktok-algoritma': 'Dijital toplulukların oluşumunda algoritmalar: İlgi Grafiği ve #BookTok vakası',
+      'olumlu-etkiler': 'Dijital toplulukların faydaları: Kapsayıcılık, akran öğrenmesi ve kriz dayanışması',
+      'olumsuz-etkiler': 'Riskler ve sorunlar: Yankı odaları, parasosyal ilişkiler ve siber zorbalık',
+      'analiz-ve-tartisma': 'Kendi yorumlarımız, eleştirel değerlendirme ve karşılaştırmalı platform matrisi',
+      'kaynakca': 'Yararlanılan akademik kaynaklar ve referans listesi (APA 7)'
+    };
+
+    const channelReadTimes = {
+      'hos-geldiniz': '~2 dk okuma',
+      'kavramsal-cerceve': '~4 dk okuma',
+      'bag-kurma-mekanizmalari': '~4 dk okuma',
+      'discord-ornekleri': '~4 dk okuma',
+      'reddit-topluluklari': '~4 dk okuma',
+      'tiktok-algoritma': '~3 dk okuma',
+      'olumlu-etkiler': '~4 dk okuma',
+      'olumsuz-etkiler': '~4 dk okuma',
+      'analiz-ve-tartisma': '~4 dk okuma',
+      'kaynakca': '~2 dk okuma'
     };
 
     let currentChannel = 'hos-geldiniz';
@@ -1675,6 +2139,7 @@
 
       document.getElementById('headerTitle').textContent = channelId;
       document.getElementById('headerTopic').textContent = channelTopics[channelId] || '';
+      document.getElementById('readTimeBadge').textContent = channelReadTimes[channelId] || '~3 dk okuma';
       document.getElementById('chatInput').placeholder = `#${channelId} kanalına mesaj gönder (Enter'a basarak yorum ekleyebilirsiniz)`;
 
       document.getElementById('messagesWrapper').scrollTo({ top: 0, behavior: 'smooth' });
@@ -1685,8 +2150,18 @@
       document.getElementById('channelsSidebar').classList.toggle('open');
     }
 
-    function toggleDevPopup() {
-      document.getElementById('devPopup').classList.toggle('open');
+    function toggleSponsorPopup() {
+      document.getElementById('sponsorPopup').classList.toggle('open');
+    }
+
+    function toggleGuideModal() {
+      document.getElementById('guideModal').classList.toggle('open');
+    }
+
+    function closeGuideIfOutside(e) {
+      if (e.target.id === 'guideModal') {
+        toggleGuideModal();
+      }
     }
 
     function toggleReaction(el) {
@@ -1699,6 +2174,16 @@
         el.classList.add('active');
         span.textContent = count + 1;
       }
+    }
+
+    function copyBibliography() {
+      const box = document.getElementById('bibliographyBox');
+      const lines = Array.from(box.querySelectorAll('p')).map(p => p.innerText).join('\n');
+      navigator.clipboard.writeText(lines).then(() => {
+        const btn = document.getElementById('copyBibBtn');
+        btn.textContent = '✓ Kaynakça Kopyalandı';
+        setTimeout(() => { btn.textContent = '📋 Kaynakçayı Kopyala'; }, 2200);
+      });
     }
 
     function handleSendMessage(e) {
@@ -1724,7 +2209,12 @@
         </div>
       `;
       msgDiv.querySelector('p').textContent = text;
-      pane.appendChild(msgDiv);
+      const navBar = pane.querySelector('.next-channel-bar');
+      if (navBar) {
+        pane.insertBefore(msgDiv, navBar);
+      } else {
+        pane.appendChild(msgDiv);
+      }
 
       input.value = '';
       const wrapper = document.getElementById('messagesWrapper');
