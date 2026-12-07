@@ -46,6 +46,16 @@
       line-height: 1.5;
     }
 
+    /* Profile Photo Support */
+    .ava-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 50%;
+      display: block;
+    }
+
     /* DISCORD LOADING OVERLAY */
     #discordLoader {
       position: fixed;
@@ -339,6 +349,8 @@
       font-size: 0.62rem;
       font-weight: 700;
       color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
     /* Bottom User Panel */
@@ -388,6 +400,7 @@
       position: absolute;
       bottom: -1px;
       right: -1px;
+      z-index: 2;
     }
 
     .panel-text { min-width: 0; }
@@ -603,6 +616,7 @@
       color: #fff;
       flex-shrink: 0;
       margin-top: 2px;
+      overflow: hidden;
     }
 
     .dc-content {
@@ -933,17 +947,7 @@
       position: absolute;
       bottom: -1px;
       right: -1px;
-    }
-
-    .dot-sponsor {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: var(--yellow);
-      border: 2px solid var(--bg-secondary);
-      position: absolute;
-      bottom: -1px;
-      right: -1px;
+      z-index: 2;
     }
 
     .member-info { min-width: 0; }
@@ -966,32 +970,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    /* Sponsor Badge & Card (teo) */
-    .sponsor-badge {
-      font-size: 0.62rem;
-      font-weight: 700;
-      background: rgba(240, 178, 50, 0.16);
-      color: #f0b232;
-      border: 1px solid rgba(240, 178, 50, 0.4);
-      padding: 0px 4px;
-      border-radius: 3px;
-      text-transform: uppercase;
-    }
-
-    .sponsor-popup {
-      display: none;
-      margin: 6px 8px 0;
-      padding: 10px 12px;
-      background-color: #1e1f22;
-      border: 1px solid rgba(240, 178, 50, 0.4);
-      border-radius: 6px;
-      font-size: 0.76rem;
-      color: var(--text-normal);
-      line-height: 1.5;
-    }
-
-    .sponsor-popup.open { display: block; }
 
     /* Server Guide Modal */
     .modal-backdrop {
@@ -1094,7 +1072,7 @@
     <div class="loader-bar-track">
       <div class="loader-bar-fill" id="loaderBar"></div>
     </div>
-    <div class="loader-dev-foot">Görkem Çınar &amp; Yağmur Demir · Altyapı Sponsoru: teocore.studio</div>
+    <div class="loader-dev-foot">Görkem Çınar &amp; Yağmur Demir · MMT0048 Yeni Medya (ŞB.20)</div>
   </div>
 
   <!-- SERVER GUIDE MODAL -->
@@ -1234,11 +1212,11 @@
       </div>
       <div class="voice-users">
         <div class="voice-user">
-          <div class="mini-ava" style="background:#5865f2;">GÇ</div>
+          <div class="mini-ava gorkem-ava" style="background:#5865f2;">GÇ</div>
           <span>Görkem Çınar</span>
         </div>
         <div class="voice-user">
-          <div class="mini-ava" style="background:#ec4899;">YD</div>
+          <div class="mini-ava yagmur-ava" style="background:#ec4899;">YD</div>
           <span>Yağmur Demir</span>
         </div>
       </div>
@@ -1248,7 +1226,7 @@
     <div class="user-panel">
       <div class="user-profile-btn">
         <div class="panel-ava">
-          GÇ
+          <span class="gorkem-ava" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; border-radius:50%; overflow:hidden;">GÇ</span>
           <span class="status-badge"></span>
         </div>
         <div class="panel-text">
@@ -1275,7 +1253,7 @@
         <span class="header-topic" id="headerTopic">Projenin tanıtımı — Dijital topluluklar ve aidiyet üzerine yeni medya incelemesi</span>
       </div>
       <div class="chat-header-right">
-        <span class="read-time-pill" id="readTimeBadge">~3 dk okuma</span>
+        <span class="read-time-pill" id="readTimeBadge">~2 dk okuma</span>
         <button class="guide-btn" onclick="toggleGuideModal()">📌 Sunucu Rehberi</button>
       </div>
     </header>
@@ -1291,7 +1269,7 @@
         </div>
 
         <div class="dc-message">
-          <div class="dc-ava" style="background:#5865f2;">GÇ</div>
+          <div class="dc-ava gorkem-ava" style="background:#5865f2;">GÇ</div>
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username gorkem">Görkem Çınar</span>
@@ -1325,8 +1303,8 @@
                     <span>Discord · Reddit · TikTok</span>
                   </div>
                   <div class="embed-field">
-                    <strong>Altyapı &amp; Alan Adı Sponsoru</strong>
-                    <span>teo (teocore.studio)</span>
+                    <strong>Dönem</strong>
+                    <span>2026–2027 Güz Dönemi</span>
                   </div>
                 </div>
               </div>
@@ -1339,7 +1317,7 @@
         </div>
 
         <div class="dc-message">
-          <div class="dc-ava" style="background:#ec4899;">YD</div>
+          <div class="dc-ava yagmur-ava" style="background:#ec4899;">YD</div>
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username yagmur">Yağmur Demir</span>
@@ -1369,7 +1347,7 @@
         </div>
 
         <div class="dc-message">
-          <div class="dc-ava" style="background:#5865f2;">GÇ</div>
+          <div class="dc-ava gorkem-ava" style="background:#5865f2;">GÇ</div>
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username gorkem">Görkem Çınar</span>
@@ -1447,7 +1425,7 @@
         </div>
 
         <div class="dc-message">
-          <div class="dc-ava" style="background:#ec4899;">YD</div>
+          <div class="dc-ava yagmur-ava" style="background:#ec4899;">YD</div>
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username yagmur">Yağmur Demir</span>
@@ -1515,7 +1493,7 @@
         </div>
 
         <div class="dc-message">
-          <div class="dc-ava" style="background:#5865f2;">GÇ</div>
+          <div class="dc-ava gorkem-ava" style="background:#5865f2;">GÇ</div>
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username gorkem">Görkem Çınar</span>
@@ -1581,7 +1559,7 @@
         </div>
 
         <div class="dc-message">
-          <div class="dc-ava" style="background:#ec4899;">YD</div>
+          <div class="dc-ava yagmur-ava" style="background:#ec4899;">YD</div>
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username yagmur">Yağmur Demir</span>
@@ -1644,7 +1622,7 @@
         </div>
 
         <div class="dc-message">
-          <div class="dc-ava" style="background:#5865f2;">GÇ</div>
+          <div class="dc-ava gorkem-ava" style="background:#5865f2;">GÇ</div>
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username gorkem">Görkem Çınar</span>
@@ -1699,7 +1677,7 @@
         </div>
 
         <div class="dc-message">
-          <div class="dc-ava" style="background:#ec4899;">YD</div>
+          <div class="dc-ava yagmur-ava" style="background:#ec4899;">YD</div>
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username yagmur">Yağmur Demir</span>
@@ -1770,7 +1748,7 @@
         </div>
 
         <div class="dc-message">
-          <div class="dc-ava" style="background:#5865f2;">GÇ</div>
+          <div class="dc-ava gorkem-ava" style="background:#5865f2;">GÇ</div>
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username gorkem">Görkem Çınar</span>
@@ -1838,7 +1816,7 @@
         </div>
 
         <div class="dc-message">
-          <div class="dc-ava" style="background:#5865f2;">GÇ</div>
+          <div class="dc-ava gorkem-ava" style="background:#5865f2;">GÇ</div>
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username gorkem">Görkem Çınar</span>
@@ -1854,7 +1832,7 @@
         </div>
 
         <div class="dc-message">
-          <div class="dc-ava" style="background:#ec4899;">YD</div>
+          <div class="dc-ava yagmur-ava" style="background:#ec4899;">YD</div>
           <div class="dc-content">
             <div class="dc-meta">
               <span class="dc-username yagmur">Yağmur Demir</span>
@@ -1981,7 +1959,7 @@
     <div class="members-role-title">ARAŞTIRMACILAR — 2</div>
     <div class="member-row" onclick="switchChannel('analiz-ve-tartisma')">
       <div class="member-ava" style="background:#5865f2;">
-        GÇ
+        <span class="gorkem-ava" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; border-radius:50%; overflow:hidden;">GÇ</span>
         <span class="dot-online"></span>
       </div>
       <div class="member-info">
@@ -1991,7 +1969,7 @@
     </div>
     <div class="member-row" onclick="switchChannel('analiz-ve-tartisma')">
       <div class="member-ava" style="background:#ec4899;">
-        YD
+        <span class="yagmur-ava" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; border-radius:50%; overflow:hidden;">YD</span>
         <span class="dot-online"></span>
       </div>
       <div class="member-info">
@@ -2041,27 +2019,27 @@
         <div class="member-activity">Online Disinhibition</div>
       </div>
     </div>
-
-    <div class="members-role-title">ALTYAPI SPONSORU — 1</div>
-    <div class="member-row" onclick="toggleSponsorPopup()" title="Site Altyapı & Domain Sponsoru">
-      <div class="member-ava" style="background:#747f8d; color:#ffffff;">
-        <svg viewBox="0 0 127.14 96.36" width="18" height="18" fill="currentColor" aria-hidden="true">
-          <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
-        </svg>
-        <span class="dot-sponsor"></span>
-      </div>
-      <div class="member-info">
-        <div class="member-name" style="color:#f2f3f5;">teo <span class="sponsor-badge">SPONSOR</span></div>
-        <div class="member-activity">teocore.studio · Altyapı</div>
-      </div>
-    </div>
-    <div class="sponsor-popup" id="sponsorPopup">
-      <strong style="color:#f0b232;">⚡ Resmi Altyapı Sponsoru</strong><br>
-      Bu etkileşimli sunucu arayüzünün alan adı ve barındırma altyapısı <strong>teo</strong> (<code>teocore.studio</code>) tarafından desteklenmektedir.
-    </div>
   </aside>
 
   <script>
+    const AVATARS = {
+      gorkem: "g%C3%B6rkem.jpeg",
+      yagmur: "ya%C4%9Fmur.jpeg"
+    };
+
+    function applyProfileAvatars() {
+      if (AVATARS.gorkem && AVATARS.gorkem.trim() !== "") {
+        document.querySelectorAll('.gorkem-ava').forEach(el => {
+          el.innerHTML = `<img src="${AVATARS.gorkem}" alt="Görkem Çınar" class="ava-img" />`;
+        });
+      }
+      if (AVATARS.yagmur && AVATARS.yagmur.trim() !== "") {
+        document.querySelectorAll('.yagmur-ava').forEach(el => {
+          el.innerHTML = `<img src="${AVATARS.yagmur}" alt="Yağmur Demir" class="ava-img" />`;
+        });
+      }
+    }
+
     const loaderMessages = [
       'Dijital topluluk düğümlerine bağlanılıyor...',
       'Sanal cemaat ve ağ mimarisi senkronize ediliyor...',
@@ -2096,7 +2074,10 @@
       runLoader();
     }
 
-    window.addEventListener('DOMContentLoaded', runLoader);
+    window.addEventListener('DOMContentLoaded', () => {
+      applyProfileAvatars();
+      runLoader();
+    });
 
     const channelTopics = {
       'hos-geldiniz': 'Projenin tanıtımı — Dijital topluluklar ve aidiyet üzerine yeni medya incelemesi',
@@ -2148,10 +2129,6 @@
 
     function toggleMobileSidebar() {
       document.getElementById('channelsSidebar').classList.toggle('open');
-    }
-
-    function toggleSponsorPopup() {
-      document.getElementById('sponsorPopup').classList.toggle('open');
     }
 
     function toggleGuideModal() {
