@@ -46,6 +46,91 @@
       line-height: 1.5;
     }
 
+    /* DISCORD LOADING OVERLAY */
+    #discordLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #1e1f22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #discordLoader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-logo-box {
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
+      background: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(88, 101, 242, 0.45);
+      animation: dcPulseSpin 1.4s ease-in-out infinite;
+    }
+
+    .loader-logo-box svg {
+      width: 48px;
+      height: 48px;
+      fill: #ffffff;
+    }
+
+    @keyframes dcPulseSpin {
+      0% { transform: scale(0.95) rotate(0deg); }
+      50% { transform: scale(1.06) rotate(8deg); }
+      100% { transform: scale(0.95) rotate(0deg); }
+    }
+
+    .loader-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #949ba4;
+    }
+
+    .loader-status {
+      font-size: 0.92rem;
+      color: #dbdee1;
+      font-weight: 500;
+      text-align: center;
+      min-height: 24px;
+      padding: 0 20px;
+    }
+
+    .loader-bar-track {
+      width: 220px;
+      height: 4px;
+      background: #2b2d31;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brand);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .loader-dev-foot {
+      position: absolute;
+      bottom: 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: #5c626d;
+    }
+
     /* Scrollbars */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -766,7 +851,7 @@
 
     /* Offline Mysterious Developer */
     .member-row.offline-member {
-      opacity: 0.55;
+      opacity: 0.58;
       transition: opacity 0.2s, background 0.2s;
     }
 
@@ -824,6 +909,21 @@
 </head>
 <body>
 
+  <!-- DISCORD-STYLE LOADING SCREEN -->
+  <div id="discordLoader">
+    <div class="loader-logo-box">
+      <svg viewBox="0 0 127.14 96.36" aria-hidden="true">
+        <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+      </svg>
+    </div>
+    <div class="loader-title">MMT0048 · YENİ MEDYA SUNUCUSU</div>
+    <div class="loader-status" id="loaderStatus">Dijital topluluk düğümlerine bağlanılıyor...</div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loaderBar"></div>
+    </div>
+    <div class="loader-dev-foot">SYS_INIT // Görkem Çınar &amp; Yağmur Demir</div>
+  </div>
+
   <!-- 1. Guilds Rail -->
   <nav class="guilds-bar">
     <div class="guild-wrapper active">
@@ -831,15 +931,15 @@
       <div class="guild-icon dc-home" onclick="switchChannel('hos-geldiniz')" title="MMT0048 Yeni Medya Sunucusu">YM</div>
     </div>
     <div class="guild-sep"></div>
-    <div class="guild-wrapper" id="rail-dc">
+    <div class="guild-wrapper">
       <div class="guild-pill"></div>
       <div class="guild-icon" onclick="switchChannel('discord-ornekleri')" title="Discord Örnekleri">DC</div>
     </div>
-    <div class="guild-wrapper" id="rail-rd">
+    <div class="guild-wrapper">
       <div class="guild-pill"></div>
       <div class="guild-icon" onclick="switchChannel('reddit-topluluklari')" title="Reddit Toplulukları">RD</div>
     </div>
-    <div class="guild-wrapper" id="rail-tt">
+    <div class="guild-wrapper">
       <div class="guild-pill"></div>
       <div class="guild-icon" onclick="switchChannel('tiktok-algoritma')" title="TikTok & Algoritma">TT</div>
     </div>
@@ -931,7 +1031,7 @@
       <div class="panel-icons">
         <button class="icon-btn" title="Mikrofon Açık">🎙️</button>
         <button class="icon-btn" title="Ses Açık">🎧</button>
-        <button class="icon-btn" title="Sunucu Bilgisi" onclick="switchChannel('hos-geldiniz')">⚙️</button>
+        <button class="icon-btn" title="Yükleme Ekranını Tekrar Oynat" onclick="replayLoader()">🔄</button>
       </div>
     </div>
   </aside>
@@ -954,3 +1054,682 @@
       <section id="pane-hos-geldiniz" class="channel-pane active">
         <div class="channel-welcome">
           <div class="welcome-circle">#</div>
+          <h1>#hos-geldiniz kanalına hoş geldiniz!</h1>
+          <p>Burası <strong>#hos-geldiniz</strong> kanalının başlangıcıdır. Projenin tanıtımı ve araştırma künyesi aşağıda yer almaktadır.</p>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#5865f2;">GÇ</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username gorkem">Görkem Çınar</span>
+              <span class="bot-tag">ARAŞTIRMACI</span>
+              <span class="dc-timestamp">Bugün saat 21:00</span>
+            </div>
+            <div class="dc-body">
+              <p>
+                Merhaba! Bu interaktif web platformu, <strong>MMT0048 Yeni Medya (ŞB.20)</strong> dersi final projesi kapsamında <strong>Görkem Çınar</strong> ve <strong>Yağmur Demir</strong> tarafından iki kişilik grup çalışması olarak hazırlanmıştır.
+              </p>
+              <p>
+                Çalışmamızda <strong>"Dijital topluluklar: Hiç tanımadığımız insanlarla nasıl bağ kuruyoruz?"</strong> sorusunu ele alıyoruz. Konunun doğasına uygun olarak klasik bir makale düzeni yerine, bizzat incelediğimiz dijital topluluk kültürünü deneyimleten bir <strong>Discord sunucusu arayüzü</strong> tasarladık.
+              </p>
+
+              <div class="dc-embed">
+                <div class="embed-author">MMT0048 YENİ MEDYA (ŞB.20) · FİNAL PROJESİ</div>
+                <div class="embed-heading">Dijital Topluluklar: Hiç Tanımadığımız İnsanlarla Nasıl Bağ Kuruyoruz?</div>
+                <div class="embed-text">
+                  Sol taraftaki metin kanallarına tıklayarak kavramsal çerçeveden platform vaka analizlerine, olumlu/olumsuz etkilerden eleştirel değerlendirmelerimize kadar tüm bölümleri inceleyebilirsiniz.
+                </div>
+                <div class="embed-fields">
+                  <div class="embed-field">
+                    <strong>Hazırlayanlar (Grup)</strong>
+                    <span>Görkem Çınar &amp; Yağmur Demir</span>
+                  </div>
+                  <div class="embed-field">
+                    <strong>Odak Platformlar</strong>
+                    <span>Discord, Reddit, TikTok</span>
+                  </div>
+                  <div class="embed-field">
+                    <strong>Dönem</strong>
+                    <span>2026–2027 Güz Dönemi</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dc-reactions">
+              <button class="reaction-chip active" onclick="toggleReaction(this)">👋 <span>18</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">🚀 <span>12</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#ec4899;">YD</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username yagmur">Yağmur Demir</span>
+              <span class="bot-tag">ARAŞTIRMACI</span>
+              <span class="dc-timestamp">Bugün saat 21:02</span>
+            </div>
+            <div class="dc-body">
+              <p>
+                İncelemeye başlamak için soldaki <strong>#kavramsal-cerceve</strong> kanalına geçebilir veya en alttaki mesaj kutusunu kullanarak herhangi bir kanala kendi notunuzu bırakabilirsiniz.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. #kavramsal-cerceve -->
+      <section id="pane-kavramsal-cerceve" class="channel-pane">
+        <div class="channel-welcome">
+          <div class="welcome-circle">#</div>
+          <h1>#kavramsal-cerceve</h1>
+          <p>Dijital topluluk nedir? Geleneksel cemaat yapısından ağ toplumuna geçişin kuramsal temelleri.</p>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#5865f2;">GÇ</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username gorkem">Görkem Çınar</span>
+              <span class="dc-timestamp">Bugün saat 21:05</span>
+            </div>
+            <div class="dc-body">
+              <p>
+                Sosyolojide geleneksel topluluk (<em>cemaat</em>) kavramı uzun yıllar boyunca <strong>fiziksel yakınlık ve ortak coğrafya</strong> ile tanımlandı: aynı mahallede oturmak, aynı okulda okumak veya aynı iş yerinde çalışmak sosyal bağların temel koşuluydu.
+              </p>
+              <p>
+                Yeni medya teknolojileri ise topluluk kavramını mekândan kopararak <strong>ortak ilgi alanları, paylaşılan değerler ve duygusal ihtiyaçlar</strong> etrafında yeniden inşa etti. Artık aynı sokakta yaşamadığımız ama aynı oyunu oynadığımız, aynı diziyi tartıştığımız veya aynı mizah dilini konuştuğumuz insanlarla çok daha yoğun bir aidiyet kurabiliyoruz.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#23a55a;">HR</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username scholar">Howard Rheingold</span>
+              <span class="bot-tag" style="background:#23a55a;">KURAMCI</span>
+              <span class="dc-timestamp">The Virtual Community (1993)</span>
+            </div>
+            <div class="dc-body">
+              <div class="dc-embed green">
+                <div class="embed-heading">Sanal Cemaat (Virtual Community) Kavramı</div>
+                <div class="embed-text">
+                  “Sanal topluluklar, yeterli sayıda insanın kamusal tartışmaları insani duygularla yeterince uzun süre sürdürmesi sonucunda siber uzamda kişisel ilişkiler ağları oluşturmasıyla ortaya çıkan sosyal kümelenmelerdir.”
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#0ea5e9;">MC</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username scholar">Manuel Castells</span>
+              <span class="bot-tag" style="background:#0ea5e9;">KURAMCI</span>
+              <span class="dc-timestamp">Ağ Toplumu</span>
+            </div>
+            <div class="dc-body">
+              <p>
+                Castells'in <strong>"Ağ Bireyciliği" (Networked Individualism)</strong> yaklaşımına göre dijital ağlar insanları atomize edip yalnızlaştırmaz; aksine bireylere kendi ilgi düğümlerini seçerek birden fazla topluluğa eşzamanlı bağlanma özgürlüğü tanır.
+              </p>
+            </div>
+            <div class="dc-reactions">
+              <button class="reaction-chip active" onclick="toggleReaction(this)">🌐 <span>15</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">📖 <span>9</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. #bag-kurma-mekanizmalari -->
+      <section id="pane-bag-kurma-mekanizmalari" class="channel-pane">
+        <div class="channel-welcome">
+          <div class="welcome-circle">#</div>
+          <h1>#bag-kurma-mekanizmalari</h1>
+          <p>Dijital arkadaşlıklar nasıl oluşur? Yabancıları birbirine yakınlaştıran psikolojik ve teknolojik dinamikler.</p>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#ec4899;">YD</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username yagmur">Yağmur Demir</span>
+              <span class="dc-timestamp">Bugün saat 21:10</span>
+            </div>
+            <div class="dc-body">
+              <p>
+                Yüzünü hiç görmediğimiz biriyle birkaç gün içinde samimi bir bağ kurmamızı sağlayan dört temel mekanizma vardır:
+              </p>
+              <div class="dc-embed">
+                <div class="embed-heading">1. Çevrimiçi Ket Vurma Kalkması (Online Disinhibition Effect)</div>
+                <div class="embed-text">
+                  Psikolog John Suler'a göre takma ad (nickname) ve avatar kullanımı bireyi dış görünüş, yaş ve toplumsal önyargı baskısından kurtarır. İnsanlar yargılanma korkusu olmadan iç dünyalarını daha hızlı açar (<em>self-disclosure</em>), bu da yakınlığı hızlandırır.
+                </div>
+              </div>
+              <div class="dc-embed">
+                <div class="embed-heading">2. Ortak Jargon, Mizah ve Sembolik Sınırlar</div>
+                <div class="embed-text">
+                  Her dijital topluluk kendi iç dilini üretir: özel emojiler, meme şablonları ve grup içi şakalar. Bu kodları bilmek grup içi aidiyeti pekiştirirken "biz" ve "onlar" sınırını çizer.
+                </div>
+              </div>
+              <div class="dc-embed">
+                <div class="embed-heading">3. Senkron ve Asenkron İletişimin Birleşimi</div>
+                <div class="embed-text">
+                  Eşzamanlı sesli sohbet ve ekran paylaşımı (senkron) ile forum/mesaj akışının (asenkron) bir arada bulunması, fiziksel "aynı odada bulunma" hissini dijital ortama taşır.
+                </div>
+              </div>
+              <div class="dc-embed">
+                <div class="embed-heading">4. "Uzun Kuyruk" (Long Tail) İlgi Alanları</div>
+                <div class="embed-text">
+                  Fiziksel mahallemizde asla bulamayacağımız kadar niş bir hobi veya müzik zevkine sahip insanlarla dijital ağlar sayesinde saniyeler içinde eşleşebiliriz.
+                </div>
+              </div>
+            </div>
+            <div class="dc-reactions">
+              <button class="reaction-chip active" onclick="toggleReaction(this)">🤝 <span>21</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">🎭 <span>11</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. #discord-ornekleri -->
+      <section id="pane-discord-ornekleri" class="channel-pane">
+        <div class="channel-welcome">
+          <div class="welcome-circle">#</div>
+          <h1>#discord-ornekleri</h1>
+          <p>Discord üzerinden topluluk örnekleri: "Dijital Üçüncü Mekân" (Third Place) ve sesli oda kültürü.</p>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#5865f2;">GÇ</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username gorkem">Görkem Çınar</span>
+              <span class="dc-timestamp">Bugün saat 21:14</span>
+            </div>
+            <div class="dc-body">
+              <p>
+                Sosyolog Ray Oldenburg, ev (birinci mekân) ve okul/iş yeri (ikinci mekân) dışında insanların gönüllü olarak sosyalleştiği mahalle kahvelerini <strong>"Üçüncü Mekân" (Third Place)</strong> olarak adlandırır. Günümüzde Discord sunucuları tam olarak bu işlevi üstlenmektedir.
+              </p>
+              <p>
+                Discord'da insanlar yalnızca bir sorunu çözmek için değil, <strong>birlikte vakit geçirmek (hanging out)</strong> için bulunur. Örneğin <em>Study Together</em> (birlikte ders çalışma) sunucularında dünyanın farklı ülkelerinden binlerce öğrenci kameralarını veya mikrofonlarını sessize alıp aynı odada ders çalışarak kolektif bir motivasyon yaratır.
+              </p>
+              <div class="dc-embed">
+                <div class="embed-author">SOMUT TOPLULUK ÖRNEKLERİ</div>
+                <div class="embed-heading">Oyun Klanları, Study Together ve Yazılım Sunucuları</div>
+                <div class="embed-text">
+                  Rol hiyerarşisi (Moderatör, Kıdemli Üye, Yeni Gelen), haftalık etkinlik kanalları ve ortak yayın izleme (Watch Party) pratikleri sayesinde hiç tanışmamış üyeler arasında kalıcı arkadaşlıklar kurulur.
+                </div>
+              </div>
+            </div>
+            <div class="dc-reactions">
+              <button class="reaction-chip active" onclick="toggleReaction(this)">🎙️ <span>17</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">🎮 <span>14</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. #reddit-topluluklari -->
+      <section id="pane-reddit-topluluklari" class="channel-pane">
+        <div class="channel-welcome">
+          <div class="welcome-circle">#</div>
+          <h1>#reddit-topluluklari</h1>
+          <p>Reddit ve ortak ilgi alanları: Kimliğin değil fikrin ve kolektif dayanışmanın öne çıktığı alt-kültürler.</p>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#ec4899;">YD</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username yagmur">Yağmur Demir</span>
+              <span class="dc-timestamp">Bugün saat 21:18</span>
+            </div>
+            <div class="dc-body">
+              <p>
+                Instagram veya TikTok'un aksine Reddit'te takipçi sayısı, dış görünüş veya gerçek kimlik önemsizdir. Etkileşim tamamen <strong>subreddit</strong> adı verilen konu başlıkları etrafında döner.
+              </p>
+              <p>
+                <em>r/Turkey</em>, <em>r/learnprogramming</em> veya psikolojik destek sunan <em>r/CasualConversation</em> gibi topluluklarda kullanıcılar gerçek adını dahi bilmedikleri insanlara uzun rehberler yazar, kariyer tavsiyesi verir ve zor zamanlarda empati gösterir.
+              </p>
+              <div class="dc-embed reddit">
+                <div class="embed-author">REDDİT MİMARİSİ</div>
+                <div class="embed-heading">Upvote / Downvote Sistemi ve Kolektif Güven</div>
+                <div class="embed-text">
+                  Topluluk kurallarına uygun, yapıcı ve samimi yorumlar diğer üyelerin oylarıyla en üste taşınır. Bu mekanizma, yabancılar arasında görünmez bir güven ve liyakat kültürü inşa eder.
+                </div>
+              </div>
+            </div>
+            <div class="dc-reactions">
+              <button class="reaction-chip active" onclick="toggleReaction(this)">⬆️ <span>24</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">💬 <span>10</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. #tiktok-algoritma -->
+      <section id="pane-tiktok-algoritma" class="channel-pane">
+        <div class="channel-welcome">
+          <div class="welcome-circle">#</div>
+          <h1>#tiktok-algoritma</h1>
+          <p>Dijital toplulukların oluşumunda algoritmalar: "For You" akışının yarattığı görünmez mikro-cemaatler.</p>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#5865f2;">GÇ</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username gorkem">Görkem Çınar</span>
+              <span class="dc-timestamp">Bugün saat 21:22</span>
+            </div>
+            <div class="dc-body">
+              <p>
+                Eski nesil platformlarda bir topluluğa girmek için bilinçli olarak "üye ol" butonuna basmak gerekirdi. TikTok'ta ise toplulukları bizzat <strong>öneri algoritması</strong> kurar.
+              </p>
+              <p>
+                Kullanıcının videoda bekleme süresi (<em>watch time</em>), beğeni ve yorum davranışları analiz edilerek benzer duyarlılıklara sahip milyonlarca yabancı aynı içerik havuzunda buluşturulur. <strong>#BookTok</strong> (kitap okurları), <strong>#FilmTok</strong> veya belirli bir mizah akımının takipçileri bu şekilde kendiliğinden oluşur.
+              </p>
+              <div class="dc-embed tiktok">
+                <div class="embed-author">ALGORİTMİK EŞLEŞME</div>
+                <div class="embed-heading">Duet, Stitch ve Ortak Ses Üzerinden Kolektif Üretim</div>
+                <div class="embed-text">
+                  Bir kullanıcının başlattığı video akımına dünyanın öbür ucundaki başka bir yabancının "Duet" ile eklemlenmesi, takipçi-takip edilen ilişkisi olmadan anlık bir kültürel ortaklık yaratır.
+                </div>
+              </div>
+            </div>
+            <div class="dc-reactions">
+              <button class="reaction-chip active" onclick="toggleReaction(this)">🧠 <span>19</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">🎵 <span>13</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. #olumlu-etkiler -->
+      <section id="pane-olumlu-etkiler" class="channel-pane">
+        <div class="channel-welcome">
+          <div class="welcome-circle">#</div>
+          <h1>#olumlu-etkiler</h1>
+          <p>Dijital toplulukların birey ve toplum açısından sunduğu faydalar ve güçlendirici yönler.</p>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#ec4899;">YD</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username yagmur">Yağmur Demir</span>
+              <span class="dc-timestamp">Bugün saat 21:26</span>
+            </div>
+            <div class="dc-body">
+              <div class="dc-embed green">
+                <div class="embed-heading">1. Yalnızlıkla Mücadele ve Kapsayıcılık</div>
+                <div class="embed-text">
+                  Küçük şehirlerde yaşayan, fiziksel engeli bulunan veya sosyal kaygı nedeniyle yüz yüze iletişimde zorlanan bireyler için güvenli sosyalleşme ve kabul görme alanları sunar.
+                </div>
+              </div>
+              <div class="dc-embed green">
+                <div class="embed-heading">2. Akran Öğrenmesi (Peer-to-Peer Learning)</div>
+                <div class="embed-text">
+                  Yabancı dil pratiğinden kodlamaya, müzik prodüksiyonundan akademik sınav hazırlığına kadar insanlar gönüllü bilgi paylaşımıyla birbirini geliştirir.
+                </div>
+              </div>
+              <div class="dc-embed green">
+                <div class="embed-heading">3. Kriz Anlarında Hızlı Toplumsal Dayanışma</div>
+                <div class="embed-text">
+                  Afet ve acil durumlarda dijital topluluklar saniyeler içinde organize olarak bilgi doğrulama, yardım koordinasyonu ve psikolojik destek ağlarına dönüşebilmektedir.
+                </div>
+              </div>
+            </div>
+            <div class="dc-reactions">
+              <button class="reaction-chip active" onclick="toggleReaction(this)">💚 <span>22</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. #olumsuz-etkiler -->
+      <section id="pane-olumsuz-etkiler" class="channel-pane">
+        <div class="channel-welcome">
+          <div class="welcome-circle">#</div>
+          <h1>#olumsuz-etkiler</h1>
+          <p>Riskler ve sorunlar: Yankı odaları, parasosyal bağlar ve dijital kırılganlıklar.</p>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#5865f2;">GÇ</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username gorkem">Görkem Çınar</span>
+              <span class="dc-timestamp">Bugün saat 21:30</span>
+            </div>
+            <div class="dc-body">
+              <div class="dc-embed red">
+                <div class="embed-heading">1. Yankı Odaları (Echo Chambers) ve Kutuplaşma</div>
+                <div class="embed-text">
+                  Algoritmalar bizi yalnızca kendi gibi düşünen insanlarla bir araya getirdiğinde farklı görüşlere tahammülsüzlük artar ve topluluklar dışa kapalı ideolojik fanuslara dönüşebilir.
+                </div>
+              </div>
+              <div class="dc-embed yellow">
+                <div class="embed-heading">2. Parasosyal İlişkiler ve Tek Taraflı Bağlılık</div>
+                <div class="embed-text">
+                  Özellikle yayıncı ve fenomen topluluklarında izleyici, kendisinden haberi dahi olmayan bir içerik üreticisiyle karşılıklı bir dostluk kurduğu yanılsamasına kapılabilir.
+                </div>
+              </div>
+              <div class="dc-embed red">
+                <div class="embed-heading">3. Siber Zorbalık ve İlişkisel Geçicilik (Ghosting)</div>
+                <div class="embed-text">
+                  Anonimlik bazen empatiyi artırırken bazen de sorumluluk hissini yok ederek toksik davranışlara ve tek bir tıklamayla biten kırılgan arkadaşlıklara yol açabilmektedir.
+                </div>
+              </div>
+            </div>
+            <div class="dc-reactions">
+              <button class="reaction-chip active" onclick="toggleReaction(this)">⚠️ <span>16</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. #analiz-ve-tartisma -->
+      <section id="pane-analiz-ve-tartisma" class="channel-pane">
+        <div class="channel-welcome">
+          <div class="welcome-circle">#</div>
+          <h1>#analiz-ve-tartisma</h1>
+          <p>Kendi yorumlarımız ve eleştirel değerlendirme: Yeni medya çağında gerçeklik ve sanallık.</p>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#5865f2;">GÇ</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username gorkem">Görkem Çınar</span>
+              <span class="bot-tag">ELEŞTİREL YORUM</span>
+              <span class="dc-timestamp">Bugün saat 21:34</span>
+            </div>
+            <div class="dc-body">
+              <p>
+                Geleneksel medya eleştirileri dijital arkadaşlıkları çoğu zaman "yüz yüze iletişimin zayıf bir kopyası" olarak küçümseme eğilimindedir. Oysa günlük dijital pratiklerimize baktığımızda, çevrimiçi toplulukların fiziksel ilişkilerin yerini almaktan ziyade <strong>hibrit ve tamamlayıcı bir sosyallik</strong> ürettiğini görüyoruz. Hiç yüzünü görmediğimiz biriyle gece yarısı aynı oyun stratejisini kurmak veya aynı mizah kalıbına gülmek, modern kent hayatının bireyselleştirdiği insan için son derece gerçek bir aidiyet duygusu yaratmaktadır.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#ec4899;">YD</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username yagmur">Yağmur Demir</span>
+              <span class="bot-tag">ELEŞTİREL YORUM</span>
+              <span class="dc-timestamp">Bugün saat 21:36</span>
+            </div>
+            <div class="dc-body">
+              <p>
+                Ancak bu dijital yakınlığın sürdürülebilir olması için <strong>eleştirel medya okuryazarlığı</strong> şarttır. Algoritmaların bize sunduğu konforlu yankı odalarına hapsolmadan, anonimliğin verdiği özgürlüğü etik sorumlulukla dengeleyebildiğimiz sürece dijital topluluklar insan ilişkilerini zenginleştiren güçlü bir kamusal alan olmaya devam edecektir.
+              </p>
+            </div>
+            <div class="dc-reactions">
+              <button class="reaction-chip active" onclick="toggleReaction(this)">💡 <span>27</span></button>
+              <button class="reaction-chip" onclick="toggleReaction(this)">👏 <span>19</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. #kaynakca -->
+      <section id="pane-kaynakca" class="channel-pane">
+        <div class="channel-welcome">
+          <div class="welcome-circle">#</div>
+          <h1>#kaynakca</h1>
+          <p>Yararlanılan akademik kaynaklar ve kuramsal referans listesi.</p>
+        </div>
+
+        <div class="dc-message">
+          <div class="dc-ava" style="background:#5865f2;">YM</div>
+          <div class="dc-content">
+            <div class="dc-meta">
+              <span class="dc-username">Görkem Çınar &amp; Yağmur Demir</span>
+              <span class="bot-tag">KAYNAKÇA</span>
+              <span class="dc-timestamp">MMT0048 Yeni Medya</span>
+            </div>
+            <div class="dc-body">
+              <div class="dc-embed">
+                <div class="embed-heading">Akademik Referanslar</div>
+                <div class="embed-text">
+                  <p>• Anderson, C. (2006). <em>The Long Tail: Why the Future of Business is Selling Less of More</em>. Hyperion.</p>
+                  <p>• Baym, N. K. (2015). <em>Personal Connections in the Digital Age</em> (2nd ed.). Polity Press.</p>
+                  <p>• Castells, M. (2008). <em>Ağ Toplumunun Yükselişi</em> (Çev. E. Kılıç). İstanbul Bilgi Üniversitesi Yayınları.</p>
+                  <p>• Oldenburg, R. (1999). <em>The Great Good Place: Cafes, Coffee Shops, Bookstores, Bars, Hair Salons, and Other Hangouts at the Heart of a Community</em>. Marlowe &amp; Company.</p>
+                  <p>• Rheingold, H. (1993). <em>The Virtual Community: Homesteading on the Electronic Frontier</em>. Addison-Wesley.</p>
+                  <p>• Suler, J. (2004). The Online Disinhibition Effect. <em>CyberPsychology &amp; Behavior</em>, 7(3), 321–326.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Interactive Discord Message Input Box -->
+    <div class="chat-input-area">
+      <div class="chat-input-box">
+        <div class="plus-circle">+</div>
+        <input type="text" id="chatInput" placeholder="#hos-geldiniz kanalına mesaj gönder (Enter'a basarak yorum ekleyebilirsiniz)" onkeydown="handleSendMessage(event)" />
+        <span class="send-hint">ENTER ↵</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- 4. Right Members List -->
+  <aside class="members-list">
+    <div class="members-role-title">ARAŞTIRMACILAR — 2</div>
+    <div class="member-row" onclick="switchChannel('analiz-ve-tartisma')">
+      <div class="member-ava" style="background:#5865f2;">
+        GÇ
+        <span class="dot-online"></span>
+      </div>
+      <div class="member-info">
+        <div class="member-name" style="color:#818cf8;">Görkem Çınar</div>
+        <div class="member-activity">MMT0048 Final Projesi</div>
+      </div>
+    </div>
+    <div class="member-row" onclick="switchChannel('analiz-ve-tartisma')">
+      <div class="member-ava" style="background:#ec4899;">
+        YD
+        <span class="dot-online"></span>
+      </div>
+      <div class="member-info">
+        <div class="member-name" style="color:#f472b6;">Yağmur Demir</div>
+        <div class="member-activity">MMT0048 Final Projesi</div>
+      </div>
+    </div>
+
+    <div class="members-role-title">KURAMCILAR — 4</div>
+    <div class="member-row" onclick="switchChannel('kavramsal-cerceve')">
+      <div class="member-ava" style="background:#23a55a;">
+        HR
+        <span class="dot-online"></span>
+      </div>
+      <div class="member-info">
+        <div class="member-name" style="color:#4ade80;">Howard Rheingold</div>
+        <div class="member-activity">Sanal Cemaatler (1993)</div>
+      </div>
+    </div>
+    <div class="member-row" onclick="switchChannel('kavramsal-cerceve')">
+      <div class="member-ava" style="background:#0ea5e9;">
+        MC
+        <span class="dot-online"></span>
+      </div>
+      <div class="member-info">
+        <div class="member-name" style="color:#38bdf8;">Manuel Castells</div>
+        <div class="member-activity">Ağ Toplumu Kuramı</div>
+      </div>
+    </div>
+    <div class="member-row" onclick="switchChannel('discord-ornekleri')">
+      <div class="member-ava" style="background:#d97706;">
+        RO
+        <span class="dot-online"></span>
+      </div>
+      <div class="member-info">
+        <div class="member-name" style="color:#fbbf24;">Ray Oldenburg</div>
+        <div class="member-activity">Üçüncü Mekân</div>
+      </div>
+    </div>
+    <div class="member-row" onclick="switchChannel('bag-kurma-mekanizmalari')">
+      <div class="member-ava" style="background:#9333ea;">
+        JS
+        <span class="dot-online"></span>
+      </div>
+      <div class="member-info">
+        <div class="member-name" style="color:#c084fc;">John Suler</div>
+        <div class="member-activity">Online Disinhibition</div>
+      </div>
+    </div>
+
+    <div class="members-role-title">ÇEVRİMDIŞI — 1</div>
+    <div class="member-row offline-member" onclick="toggleDevPopup()" title="Sistem kaydını görüntüle">
+      <div class="member-ava" style="background:#111214; border:1px solid #34d399; color:#34d399; font-family:'JetBrains Mono', monospace; font-size:0.72rem;">
+        &lt;/&gt;
+        <span class="dot-offline"></span>
+      </div>
+      <div class="member-info">
+        <div class="member-name">Arda Demircioğlu <span class="dev-tag">DEV</span></div>
+        <div class="member-activity" style="font-family:'JetBrains Mono', monospace; font-size:0.68rem;">Root Architect // Görünmez</div>
+      </div>
+    </div>
+    <div class="dev-popup" id="devPopup">
+      &gt; SYS_NODE: 0xAD_ROOT<br>
+      &gt; LAYER: Web UI &amp; Server Architecture<br>
+      &gt; STATUS: Offline / Ghost Mode
+    </div>
+  </aside>
+
+  <script>
+    const loaderMessages = [
+      'Dijital topluluk düğümlerine bağlanılıyor...',
+      'Sanal cemaat ve ağ mimarisi senkronize ediliyor...',
+      'MMT0048 Yeni Medya kanalları yükleniyor...'
+    ];
+
+    function runLoader() {
+      const loader = document.getElementById('discordLoader');
+      const statusEl = document.getElementById('loaderStatus');
+      const barEl = document.getElementById('loaderBar');
+
+      loader.classList.remove('hidden');
+      barEl.style.width = '25%';
+      statusEl.textContent = loaderMessages[0];
+
+      setTimeout(() => {
+        barEl.style.width = '68%';
+        statusEl.textContent = loaderMessages[1];
+      }, 550);
+
+      setTimeout(() => {
+        barEl.style.width = '100%';
+        statusEl.textContent = loaderMessages[2];
+      }, 1150);
+
+      setTimeout(() => {
+        loader.classList.add('hidden');
+      }, 1750);
+    }
+
+    function replayLoader() {
+      runLoader();
+    }
+
+    window.addEventListener('DOMContentLoaded', runLoader);
+
+    const channelTopics = {
+      'hos-geldiniz': 'Projenin tanıtımı — Dijital topluluklar ve aidiyet üzerine yeni medya incelemesi',
+      'kavramsal-cerceve': 'Dijital topluluk nedir? Fiziksel mekândan ortak ilgi alanlarına geçiş',
+      'bag-kurma-mekanizmalari': 'Dijital arkadaşlıklar nasıl oluşur? Anonimlik, ortak jargon ve senkron iletişim',
+      'discord-ornekleri': 'Discord üzerinden topluluk örnekleri ve "Üçüncü Mekân" (Third Place) kültürü',
+      'reddit-topluluklari': 'Reddit ve ortak ilgi alanları: Konu merkezli kolektif dayanışma',
+      'tiktok-algoritma': 'Dijital toplulukların oluşumunda algoritmalar ve "For You" akışı',
+      'olumlu-etkiler': 'Dijital toplulukların faydaları: Kapsayıcılık, akran öğrenmesi ve dayanışma',
+      'olumsuz-etkiler': 'Riskler ve sorunlar: Yankı odaları, parasosyal bağlar ve siber zorbalık',
+      'analiz-ve-tartisma': 'Kendi yorumlarımız ve eleştirel değerlendirme',
+      'kaynakca': 'Yararlanılan akademik kaynaklar ve referans listesi'
+    };
+
+    let currentChannel = 'hos-geldiniz';
+
+    function switchChannel(channelId) {
+      currentChannel = channelId;
+
+      document.querySelectorAll('.channel-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.channel-item').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-channel') === channelId);
+      });
+
+      const activePane = document.getElementById('pane-' + channelId);
+      if (activePane) activePane.classList.add('active');
+
+      document.getElementById('headerTitle').textContent = channelId;
+      document.getElementById('headerTopic').textContent = channelTopics[channelId] || '';
+      document.getElementById('chatInput').placeholder = `#${channelId} kanalına mesaj gönder (Enter'a basarak yorum ekleyebilirsiniz)`;
+
+      document.getElementById('messagesWrapper').scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('channelsSidebar').classList.remove('open');
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('channelsSidebar').classList.toggle('open');
+    }
+
+    function toggleDevPopup() {
+      document.getElementById('devPopup').classList.toggle('open');
+    }
+
+    function toggleReaction(el) {
+      const span = el.querySelector('span');
+      let count = parseInt(span.textContent, 10);
+      if (el.classList.contains('active')) {
+        el.classList.remove('active');
+        span.textContent = count - 1;
+      } else {
+        el.classList.add('active');
+        span.textContent = count + 1;
+      }
+    }
+
+    function handleSendMessage(e) {
+      if (e.key !== 'Enter') return;
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const pane = document.getElementById('pane-' + currentChannel);
+      const now = new Date();
+      const timeStr = `Bugün saat ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'dc-message';
+      msgDiv.innerHTML = `
+        <div class="dc-ava" style="background:#3ba55d;">ZY</div>
+        <div class="dc-content">
+          <div class="dc-meta">
+            <span class="dc-username">Ziyaretçi / Değerlendirici</span>
+            <span class="dc-timestamp">${timeStr}</span>
+          </div>
+          <div class="dc-body"><p></p></div>
+        </div>
+      `;
+      msgDiv.querySelector('p').textContent = text;
+      pane.appendChild(msgDiv);
+
+      input.value = '';
+      const wrapper = document.getElementById('messagesWrapper');
+      wrapper.scrollTop = wrapper.scrollHeight;
+    }
+  </script>
+</body>
+</html>
