@@ -586,7 +586,7 @@
 
     /* Right Members / Info Sidebar */
     .members-sidebar {
-      width: 245px;
+      width: 250px;
       background-color: var(--sidebar-bg);
       border-left: 1px solid #1e1f22;
       padding: 16px 12px;
@@ -614,6 +614,7 @@
       gap: 9px;
       padding: 6px;
       border-radius: 6px;
+      transition: all 0.2s;
     }
 
     .member-item:hover {
@@ -631,6 +632,7 @@
       font-weight: 700;
       color: #fff;
       flex-shrink: 0;
+      position: relative;
     }
 
     .m-meta strong {
@@ -643,6 +645,59 @@
     .m-meta span {
       font-size: 0.72rem;
       color: var(--text-muted);
+    }
+
+    /* Mysterious Offline Developer Styling */
+    .member-item.offline-dev {
+      opacity: 0.68;
+      cursor: pointer;
+      border: 1px dashed transparent;
+    }
+
+    .member-item.offline-dev:hover {
+      opacity: 1;
+      background: rgba(16, 185, 129, 0.06);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .offline-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4e5058;
+      border: 2px solid var(--sidebar-bg);
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+    }
+
+    .dev-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .dev-secret-card {
+      display: none;
+      margin-top: 6px;
+      padding: 9px 10px;
+      background: #111214;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      color: #a7f3d0;
+      line-height: 1.45;
+    }
+
+    .dev-secret-card.visible {
+      display: block;
+      animation: fadeUp 0.2s ease;
     }
 
     .info-widget {
@@ -1248,6 +1303,25 @@
         </div>
       </div>
     </div>
+
+    <div class="member-group">
+      <div class="member-group-title">Çevrimdışı — Sistem & Altyapı (1)</div>
+      <div class="member-item offline-dev" onclick="toggleDevNote()" title="Sistem kaydını görüntüle">
+        <div class="m-ava" style="background:#111214; border:1px solid #34d399; color:#34d399; font-family:'JetBrains Mono', monospace;">
+          &lt;/&gt;
+          <span class="offline-dot"></span>
+        </div>
+        <div class="m-meta">
+          <strong>Arda Demircioğlu <span class="dev-badge">DEV</span></strong>
+          <span style="font-family:'JetBrains Mono', monospace; font-size:0.69rem;">Root Architect // Görünmez</span>
+        </div>
+      </div>
+      <div class="dev-secret-card" id="dev-secret">
+        &gt; SYS_NODE: 0xAD_ROOT<br>
+        &gt; ROLE: Platform &amp; UI Architecture<br>
+        &gt; STATUS: Invisible / Ghost Session
+      </div>
+    </div>
   </aside>
 
   <script>
@@ -1283,6 +1357,10 @@
 
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function toggleDevNote() {
+      document.getElementById('dev-secret').classList.toggle('visible');
     }
 
     function toggleReact(el) {
