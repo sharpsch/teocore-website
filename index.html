@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MMT0048 Topluluk Sunucusu | Dijital Topluluklar ve Aidiyet — Görkem Çınar</title>
+  <title>MMT0048 Topluluk Sunucusu | Dijital Topluluklar ve Aidiyet — Görkem Çınar & Yağmur Demir</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,6 +20,7 @@
       --text-muted: #80848e;
       --blurple: #5865f2;
       --blurple-soft: rgba(88, 101, 242, 0.16);
+      --pink: #ec4899;
       --green: #23a55a;
       --yellow: #f0b232;
       --red: #f23f43;
@@ -199,30 +200,41 @@
       border-top: 1px solid #1e1f22;
     }
 
+    .avatar-stack {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
     .avatar {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: linear-gradient(135deg, #5865f2, #818cf8);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       color: #fff;
       position: relative;
-      flex-shrink: 0;
+      border: 2px solid #141517;
+    }
+
+    .avatar.second {
+      margin-left: -10px;
+      background: linear-gradient(135deg, #ec4899, #f472b6);
     }
 
     .status-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--green);
       border: 2px solid #141517;
       position: absolute;
-      bottom: -1px;
-      right: -1px;
+      bottom: -2px;
+      right: -2px;
     }
 
     .user-info {
@@ -230,7 +242,7 @@
     }
 
     .user-name {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: #fff;
       white-space: nowrap;
@@ -239,7 +251,7 @@
     }
 
     .user-role {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
     }
 
@@ -401,6 +413,7 @@
     }
 
     .tag-author { background: var(--blurple); color: #fff; }
+    .tag-coauthor { background: var(--pink); color: #fff; }
     .tag-theory { background: rgba(35, 165, 90, 0.2); color: #4ade80; border: 1px solid rgba(35, 165, 90, 0.4); }
     .tag-discord { background: rgba(88, 101, 242, 0.2); color: #a5b4fc; }
     .tag-reddit { background: rgba(255, 69, 0, 0.2); color: #ff8b60; }
@@ -719,7 +732,7 @@
         <span class="channel-hash">#</span> eleştirel-değerlendirme
       </button>
       <button class="channel-btn" data-ch="ch-yorum" onclick="openChannel('ch-yorum')">
-        <span class="channel-hash">#</span> görkem-kişisel-yorum
+        <span class="channel-hash">#</span> araştırmacı-yorumları
       </button>
       <button class="channel-btn" data-ch="ch-kaynakca" onclick="openChannel('ch-kaynakca')">
         <span class="channel-hash">#</span> akademik-kaynakça
@@ -727,13 +740,16 @@
     </div>
 
     <div class="user-bar">
-      <div class="avatar">
-        GÇ
-        <span class="status-dot"></span>
+      <div class="avatar-stack">
+        <div class="avatar">GÇ</div>
+        <div class="avatar second">
+          YD
+          <span class="status-dot"></span>
+        </div>
       </div>
       <div class="user-info">
-        <div class="user-name">Görkem Çınar</div>
-        <div class="user-role">Araştırmacı · Final Ödevi</div>
+        <div class="user-name">Görkem Çınar & Yağmur Demir</div>
+        <div class="user-role">Grup Çalışması · Final Ödevi</div>
       </div>
     </div>
   </aside>
@@ -760,7 +776,7 @@
           <div class="intro-icon">#</div>
           <h1>Dijital Topluluklar: Hiç Tanımadığımız İnsanlarla Nasıl Bağ Kuruyoruz?</h1>
           <p>
-            <strong>#kavramsal-çerçeve</strong> kanalına hoş geldiniz. Bu etkileşimli inceleme, <strong>MMT0048 Yeni Medya (ŞB.20)</strong> dersi kapsamında <strong>Görkem Çınar</strong> tarafından hazırlanmıştır. Sol menüdeki kanallar arasında gezerek konunun teorik temelini, platform analizlerini ve eleştirel değerlendirmesini inceleyebilirsiniz.
+            <strong>#kavramsal-çerçeve</strong> kanalına hoş geldiniz. Bu etkileşimli inceleme, <strong>MMT0048 Yeni Medya (ŞB.20)</strong> dersi kapsamında <strong>Görkem Çınar</strong> ve <strong>Yağmur Demir</strong> tarafından iki kişilik grup ödevi olarak hazırlanmıştır. Sol menüdeki kanallar arasında gezerek konunun teorik temelini, platform analizlerini ve eleştirel değerlendirmesini inceleyebilirsiniz.
           </p>
         </div>
 
@@ -840,11 +856,11 @@
         </div>
 
         <div class="msg-block">
-          <div class="msg-avatar" style="background:#5865f2;">GÇ</div>
+          <div class="msg-avatar" style="background:#ec4899;">YD</div>
           <div class="msg-body">
             <div class="msg-header">
-              <span class="msg-author">Görkem Çınar</span>
-              <span class="role-tag tag-author">Analiz</span>
+              <span class="msg-author">Yağmur Demir</span>
+              <span class="role-tag tag-coauthor">Araştırmacı</span>
             </div>
             <div class="msg-text">
               <p><strong>1. Kontrollü Anonimlik ve Çevrimiçi Ket Vurma Kalkması (Online Disinhibition):</strong></p>
@@ -931,10 +947,10 @@
         </div>
 
         <div class="msg-block">
-          <div class="msg-avatar" style="background:#ff4500;">GÇ</div>
+          <div class="msg-avatar" style="background:#ff4500;">YD</div>
           <div class="msg-body">
             <div class="msg-header">
-              <span class="msg-author">Görkem Çınar</span>
+              <span class="msg-author">Yağmur Demir</span>
               <span class="role-tag tag-reddit">Reddit Vaka İncelemesi</span>
             </div>
             <div class="msg-text">
@@ -976,7 +992,7 @@
           <div class="msg-avatar" style="background:#0891b2;">GÇ</div>
           <div class="msg-body">
             <div class="msg-header">
-              <span class="msg-author">Görkem Çınar</span>
+              <span class="msg-author">Görkem Çınar & Yağmur Demir</span>
               <span class="role-tag tag-tiktok">TikTok Vaka İncelemesi</span>
             </div>
             <div class="msg-text">
@@ -1076,17 +1092,17 @@
         </div>
 
         <div class="next-channel-bar">
-          <span>Sıradaki oda: Araştırmacının kendi yorumu ve sonuç değerlendirmesi</span>
-          <button class="jump-btn" onclick="openChannel('ch-yorum')">#görkem-kişisel-yorum →</button>
+          <span>Sıradaki oda: Araştırmacıların kendi yorumları ve sonuç değerlendirmesi</span>
+          <button class="jump-btn" onclick="openChannel('ch-yorum')">#araştırmacı-yorumları →</button>
         </div>
       </div>
 
-      <!-- CHANNEL 7: KİŞİSEL YORUM -->
+      <!-- CHANNEL 7: KİŞİSEL YORUMLAR -->
       <div id="ch-yorum" class="channel-view">
         <div class="channel-intro">
           <div class="intro-icon">★</div>
           <h1>Kişisel Değerlendirme ve Sonuç</h1>
-          <p>Görkem Çınar'ın yeni medya ve dijital topluluk pratikleri üzerine özgün yorumu.</p>
+          <p>Görkem Çınar ve Yağmur Demir'in yeni medya ve dijital topluluk pratikleri üzerine özgün değerlendirmeleri.</p>
         </div>
 
         <div class="msg-block">
@@ -1094,23 +1110,35 @@
           <div class="msg-body">
             <div class="msg-header">
               <span class="msg-author">Görkem Çınar</span>
-              <span class="role-tag tag-author">Kişisel Yorum</span>
-              <span class="msg-time">Sonuç Bildirisi</span>
+              <span class="role-tag tag-author">Değerlendirme</span>
+              <span class="msg-time">Sonuç Notu 1</span>
             </div>
             <div class="msg-text">
               <p>
-                Dijital topluluklara yönelik geleneksel eleştiriler, ekran başında kurulan ilişkileri çoğu zaman "sahte" veya "yüz yüze iletişimin zayıf bir ikamesi" olarak görme eğilimindedir. Oysa günümüz gençliğinin ve internet kullanıcılarının pratiklerine yakından baktığımızda, dijital bağların fiziksel sosyalliği yok etmekten ziyade <strong>yeni ve hibrit bir aidiyet biçimi</strong> ürettiğini görüyoruz.
-              </p>
-              <p>
-                Hiç yüz yüze gelmediğimiz biriyle aynı Discord kanalında ortak bir hedefe odaklanmak, Reddit'te hiç tanımadığımız birine samimiyetle yol göstermek veya TikTok'ta ortak bir mizah üzerinden anlık bir duygudaşlık kurmak; modern kent yaşamının bireyselleştirdiği insan için son derece gerçek duygusal karşılıklar üretmektedir.
-              </p>
-              <p>
-                Bana göre burada asıl kritik nokta <strong>eleştirel medya okuryazarlığıdır</strong>: Algoritmaların bizi kendi yankı odalarımıza hapsetmesine izin vermeden, anonimliğin sunduğu özgürlüğü empati ve etik sorumlulukla birleştirebildiğimiz sürece dijital topluluklar insan ilişkilerini zenginleştiren güçlü bir kamusal alan olmaya devam edecektir.
+                Dijital topluluklara yönelik geleneksel eleştiriler, ekran başında kurulan ilişkileri çoğu zaman "sahte" veya "yüz yüze iletişimin zayıf bir ikamesi" olarak görme eğilimindedir. Oysa günümüz internet kullanıcılarının pratiklerine yakından baktığımızda, dijital bağların fiziksel sosyalliği yok etmekten ziyade <strong>yeni ve hibrit bir aidiyet biçimi</strong> ürettiğini görüyoruz. Hiç yüz yüze gelmediğimiz biriyle aynı Discord kanalında ortak bir hedefe odaklanmak veya aynı mizah kalıbına gülmek, modern kent yaşamının bireyselleştirdiği insan için son derece gerçek duygusal karşılıklar üretmektedir.
               </p>
             </div>
             <div class="reactions">
               <button class="react-pill reacted" onclick="toggleReact(this)">💡 Katılıyorum <span>19</span></button>
-              <button class="react-pill" onclick="toggleReact(this)">👏 Analiz <span>12</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg-block">
+          <div class="msg-avatar" style="background:#ec4899;">YD</div>
+          <div class="msg-body">
+            <div class="msg-header">
+              <span class="msg-author">Yağmur Demir</span>
+              <span class="role-tag tag-coauthor">Değerlendirme</span>
+              <span class="msg-time">Sonuç Notu 2</span>
+            </div>
+            <div class="msg-text">
+              <p>
+                Bununla birlikte dijital toplulukların sunduğu konfor alanlarının aynı zamanda birer <strong>yankı odasına</strong> dönüşme riski göz ardı edilmemelidir. Algoritmaların bizi sürekli kendi benzerlerimizle eşleştirdiği bir ortamda farklı düşüncelerle karşılaşma becerimizi koruyabilmek büyük önem taşıyor. Eleştirel medya okuryazarlığıyla hareket edildiğinde ve anonimliğin verdiği özgürlük empatiyle dengelendiğinde dijital topluluklar, sınırları aşan güçlü bir dayanışma ve üretim alanına dönüşmektedir.
+              </p>
+            </div>
+            <div class="reactions">
+              <button class="react-pill reacted" onclick="toggleReact(this)">👏 Analiz <span>16</span></button>
             </div>
           </div>
         </div>
@@ -1125,15 +1153,15 @@
       <div id="ch-kaynakca" class="channel-view">
         <div class="channel-intro">
           <div class="intro-icon">📚</div>
-          <h1>Akademik Kaynakça ve Künye</h1>
+          <h1>Akademik Kaynakça ve Grup Künyesi</h1>
           <p>Çalışmada başvurulan kuramsal eserler ve ödev teslim bilgileri.</p>
         </div>
 
         <div class="msg-block">
-          <div class="msg-avatar" style="background:#5865f2;">GÇ</div>
+          <div class="msg-avatar" style="background:#5865f2;">YM</div>
           <div class="msg-body">
             <div class="msg-header">
-              <span class="msg-author">Görkem Çınar</span>
+              <span class="msg-author">Görkem Çınar & Yağmur Demir</span>
               <span class="role-tag tag-author">Kaynakça</span>
             </div>
             <div class="msg-text">
@@ -1163,19 +1191,28 @@
       <div class="info-widget">
         <strong>MMT0048 Yeni Medya (ŞB.20)</strong>
         Konu #11: Dijital Topluluklar<br>
-        Hazırlayan: <strong>Görkem Çınar</strong><br>
-        Format: İnteraktif Web Simülasyonu<br>
+        Tür: 2 Kişilik Grup Ödevi<br>
+        Hazırlayanlar:<br>
+        • <strong>Görkem Çınar</strong><br>
+        • <strong>Yağmur Demir</strong><br>
         Dönem: 2026–2027 Güz
       </div>
     </div>
 
     <div class="member-group">
-      <div class="member-group-title">Çevrimiçi — Araştırmacı (1)</div>
+      <div class="member-group-title">Çevrimiçi — Araştırmacılar (2)</div>
       <div class="member-item">
         <div class="m-ava" style="background:#5865f2;">GÇ</div>
         <div class="m-meta">
           <strong>Görkem Çınar</strong>
-          <span>Yazar & Sunucu Sahibi</span>
+          <span>Ortak Yazar</span>
+        </div>
+      </div>
+      <div class="member-item">
+        <div class="m-ava" style="background:#ec4899;">YD</div>
+        <div class="m-meta">
+          <strong>Yağmur Demir</strong>
+          <span>Ortak Yazar</span>
         </div>
       </div>
     </div>
@@ -1221,8 +1258,8 @@
       'ch-reddit': { title: 'reddit-alt-kültürler', desc: 'Kimlikten bağımsız konu merkezli dayanışma ağları' },
       'ch-tiktok': { title: 'tiktok-algoritmik-akış', desc: 'For You algoritmasıyla kendiliğinden oluşan mikro-topluluklar' },
       'ch-elestiri': { title: 'eleştirel-değerlendirme', desc: 'Yankı odaları, parasosyal ilişkiler ve dijital kırılganlık' },
-      'ch-yorum': { title: 'görkem-kişisel-yorum', desc: 'Görkem Çınar’ın özgün değerlendirmesi ve sonuç' },
-      'ch-kaynakca': { title: 'akademik-kaynakça', desc: 'Kuramsal referanslar ve ders künyesi' }
+      'ch-yorum': { title: 'araştırmacı-yorumları', desc: 'Görkem Çınar & Yağmur Demir’in özgün değerlendirmeleri' },
+      'ch-kaynakca': { title: 'akademik-kaynakça', desc: 'Kuramsal referanslar ve grup ödevi künyesi' }
     };
 
     function openChannel(channelId) {
